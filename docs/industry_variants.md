@@ -1,5 +1,10 @@
 # TinyDoc-VLM: Industry-Specific Fine-Tuned Variants
 
+> **WITHDRAWN — DO NOT PUBLISH.** These variants were planned around the retired
+> 256M research checkpoint and were never measured on a real industry set. The
+> shipped product is `tinydoc` 0.3.2 with local Qwen VL readers. Kept for
+> provenance only.
+
 ## Executive Summary
 
 This document outlines the strategy for developing industry-specific fine-tuned variants of TinyDoc-VLM. Each variant targets a vertical market with domain-specific document types, terminology, and output schemas. By combining synthetic data generation, parameter-efficient fine-tuning (LoRA/QLoRA), and domain-specific evaluation benchmarks, each model achieves production-grade accuracy targeted at its target domain while maintaining TinyDoc-VLM's core efficiency advantages.

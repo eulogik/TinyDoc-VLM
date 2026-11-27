@@ -40,7 +40,7 @@ memory watchdog when they are model inference.
 
 ## Commands
 
-- Full test suite: `python3 -m pytest tests/ -q` (expect 228 passed)
+- Full test suite: `python3 -m pytest tests/ -q` (expect 263 passed)
 - SDK preview: `PYTHONPATH=sdk python3 -m tinydoc.cli ui --port 7860` (local Gradio, receipts + invoices)
 - Multipage invoice: `PYTHONPATH=sdk python3 -m tinydoc.cli invoice invoice.pdf --out result.jsonl`
 - Degraded multipage probe: `python3 evaluation/invoice/degrade_pages.py --help` (deterministic recipe)
@@ -56,7 +56,8 @@ memory watchdog when they are model inference.
   appear as results. Estimates/drafts must carry banners.
 - FUNSD is a transfer probe with nonstandard gold mapping — never cited as a
   leaderboard number.
-- The 256M checkpoint is retired from performance claims (OCRBench 0.0%, n=1000).
+- The 256M checkpoint is retired from performance claims (OCRBench 0.0%, n=999
+  scored of 1000 attempted; one loader error).
 - VLM-predicted boxes failed the grounding probe (hit@0.5 0.04–0.20 vs 0.70
   gate). Ship OCR-span evidence only; never claim VLM grounding.
 - Confidence is only partly calibrated. Evidence-off eval runs are constant

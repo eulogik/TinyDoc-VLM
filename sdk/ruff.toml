@@ -1,0 +1,9 @@
+target-version = "py39"
+line-length = 100
+
+[lint]
+# Shipping-SDK gate: syntax/runtime errors, pyflakes, and import order.
+# The research tree has a broader default ruff scope; this file keeps the
+# package lint meaningful without forcing pyupgrade rewrites that would break
+# the declared Python 3.9 floor.
+select = ["E9", "F", "I"]

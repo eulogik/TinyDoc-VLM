@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tinydoc-vlm"
+# Legacy research package; the shipped product is the `tinydoc` SDK in sdk/ (0.3.2).
 version = "0.2.0"
-description = "256M-param document AI: OCR, VQA, form extraction, table parsing. Runs on CPU. Apache 2.0."
+description = "Retired 256M research checkpoint (OCRBench 0.0%). The shipped product is tinydoc 0.3.2."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

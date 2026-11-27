@@ -617,8 +617,10 @@ class HybridAddressEngine(BaseEngine):
     Frozen rule F3 (val-selected, single-sourced in .evidence):
     tesseract PSM-6 postcode window (-4/+1); keep the VLM address iff its
     normalized form appears inside the normalized window, else the window.
-    Clean-100 measured: F1 0.5985, address 0.36, schema 0.90, paired win vs
-    the VLM alone 31/8/61 (p=0.0003). See v2_hybrid_decision.json.
+    Shipped-path clean-100 measured: F1 0.6028, address 0.37, schema 0.93,
+    address paired 31/7/62 (p=0.00012), per-doc F1 32/7/61. The earlier
+    31/8/61 came from the harness path, not the shipped path; see
+    v2_product_decision.json.
     """
 
     name = "hybrid_2p2b"

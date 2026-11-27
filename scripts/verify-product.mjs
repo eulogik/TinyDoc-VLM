@@ -71,6 +71,40 @@ function gateClaims() {
     const j = readJson(br);
     if (!Array.isArray(j.measured) || j.measured.length < 5) bad.push("measured block missing/thin");
     if (!j.legacy_unverified?.warning) bad.push("legacy_unverified warning missing");
+    const measuredText = JSON.stringify(j.measured || []);
+    if (!j.measured.some((row) => Math.abs(Number(row.score) - 0.9475) < 1e-9)) {
+      bad.push("benchmark_results.json missing clean-100 0.9475");
+    }
+    if (!j.measured.some((row) => Math.abs(Number(row.score) - 0.92) < 1e-9)) {
+      bad.push("benchmark_results.json missing 2B 0.9200");
+    }
+    if (measuredText.includes("31/8/61")) {
+      bad.push("benchmark_results.json publishes the forbidden 31/8/61 harness number");
+    }
+    for (const fabricated of ["65.3", "60.8", "85.2", "87.6", "85.9"]) {
+      if (measuredText.includes(fabricated)) {
+        bad.push(`benchmark_results.json measured block cites withdrawn number ${fabricated}`);
+      }
+    }
+    if (j.metadata?.updated !== "2026-11-27") {
+      bad.push("benchmark_results.json metadata.updated is stale");
+    }
+  }
+
+  // Version consistency: the install lines and the site must match the SDK.
+  const setupPath = path.join(ROOT, "sdk/setup.py");
+  if (existsSync(setupPath)) {
+    const setup = readFileSync(setupPath, "utf8");
+    const match = /version="([^"]+)"/.exec(setup);
+    if (!match) bad.push("sdk/setup.py version not found");
+    else {
+      const version = match[1];
+      const readmePath = path.join(ROOT, "README.md");
+      const readmeText = existsSync(readmePath) ? readFileSync(readmePath, "utf8") : "";
+      if (!readmeText.includes(`tinydoc==${version}`)) {
+        bad.push(`README install line does not pin tinydoc==${version}`);
+      }
+    }
   }
 
   const index = existsSync(path.join(ROOT, "docs/index.html"))
@@ -114,7 +148,9 @@ function gateClaims() {
   }
 
   const drafts = ["docs/paper.md", "docs/pitch_deck.md", "docs/reddit_post.md",
-                  "docs/twitter_thread.md", "docs/launch_announcement.md"];
+                  "docs/twitter_thread.md", "docs/launch_announcement.md",
+                  "docs/openrouter_submission.md", "docs/industry_variants.md",
+                  "docs/model_improvements.md"];
   const banner = /NOT MEASURED|DO NOT|fabricated|WITHDRAWN|unmeasured/i;
   for (const d of drafts) {
     const p = path.join(ROOT, d);

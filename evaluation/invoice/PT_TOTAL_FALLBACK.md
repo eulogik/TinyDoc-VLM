@@ -122,7 +122,9 @@ flagged so a review queue can catch it.
 ## Product path
 
 - `InvoiceResult.total_fallback` records the trigger and the before/after values.
-- The CLI and `extract()` need no new flag: the fallback is deterministic and
-  runs whenever a total is missing and a lone tax amount remains.
+- The fallback is on by default and runs deterministically whenever a total is
+  missing and a lone tax amount remains. `--no-total-fallback` (CLI) or
+  `with_total_fallback=False` (`extract()`) disables it and leaves the total
+  missing.
 - The evaluation runner imports the same function from the SDK, so the measured
   path cannot drift from the product path.

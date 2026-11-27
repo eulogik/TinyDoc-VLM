@@ -111,7 +111,8 @@ has no total, no subtotal, no line items, and a positive `tax` (a toll/parking
 moves 401/570 → **404/570** fields and 19 → **22** fully-correct documents; on a
 targeted 28-document toll/parking set it moves 111/139 → **114/139** and
 4 → **7** fully correct, with 3/3 triggers correct. It never guesses when two
-amounts exist or when line items are present. See
+amounts exist or when line items are present. It is on by default; pass
+`--no-total-fallback` (or `with_total_fallback=False`) to disable it. See
 [`evaluation/invoice/PT_TOTAL_FALLBACK.md`](https://github.com/eulogik/TinyDoc-VLM/blob/main/evaluation/invoice/PT_TOTAL_FALLBACK.md).
 
 The OCR total reader needs system `tesseract` (`pip install 'tinydoc[ocr]'`) and

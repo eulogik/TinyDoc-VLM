@@ -69,6 +69,14 @@ def main(argv=None) -> int:
         ),
     )
     inv.add_argument("--no-ocr-totals", action="store_true")
+    inv.add_argument(
+        "--no-total-fallback",
+        action="store_true",
+        help=(
+            "Do not reclassify a lone printed Taxa amount as the total; leave "
+            "the total missing instead"
+        ),
+    )
     inv.add_argument("--no-evidence", action="store_true")
     inv.add_argument("--prompt-version", type=int, choices=(1, 2), default=1)
 
@@ -182,6 +190,7 @@ def _run_invoice(args) -> int:
                 max_px=args.max_px,
                 retry_tax_px=args.retry_tax_px,
                 with_ocr_totals=not args.no_ocr_totals,
+                with_total_fallback=not args.no_total_fallback,
                 with_evidence=not args.no_evidence,
                 prompt_version=args.prompt_version,
             )

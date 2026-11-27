@@ -392,8 +392,8 @@
           <p>A local reader, then four checks that make the output usable.</p>
         </div>
         <figure>
-          <img src="assets/architecture.svg" alt="TinyDoc architecture: document input, local tier router with Qwen3-VL 2B and Qwen2.5-VL 3B, schema prompt, trust layer, and cited JSON output" width="1200" height="640" loading="eager">
-          <figcaption>The tier router chooses a reader; the trust layer runs on every result. No document leaves the host.</figcaption>
+          <img src="assets/architecture.svg" alt="TinyDoc architecture: document input, local engine selector with Qwen3-VL 2B and Qwen2.5-VL 3B, schema prompt, trust layer, and cited JSON output" width="1200" height="640" loading="eager">
+          <figcaption>You choose the reader explicitly; <code>auto</code> falls back to the OCR floor only when Ollama is unreachable. The trust layer runs on every result. No document leaves the host.</figcaption>
         </figure>
         <div class="grid-2" style="margin-top:36px">
           <ol class="steps">

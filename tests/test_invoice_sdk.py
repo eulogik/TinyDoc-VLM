@@ -599,6 +599,35 @@ def test_pipeline_uses_a_lone_tax_as_the_total(tmp_path):
     assert result.to_dict()["total_fallback"]["total_after"] == 1.35
 
 
+def test_pipeline_can_disable_the_total_fallback(tmp_path):
+    image = _png(tmp_path / "toll-off.png")
+    engine = FakeEngine(
+        [
+            json.dumps(
+                {
+                    "vendor_name": "Brisa",
+                    "invoice_number": "FS 2",
+                    "invoice_date": "2019-02-21",
+                    "currency": "EUR",
+                    "subtotal": None,
+                    "tax": 1.35,
+                    "total": None,
+                }
+            )
+        ]
+    )
+    result = InvoicePipeline(engine).extract(
+        image,
+        with_ocr_totals=False,
+        with_total_fallback=False,
+        with_evidence=False,
+    )
+    assert result.fields["total_amount"] is None
+    assert result.fields["tax"] == 1.35
+    assert result.total_fallback is None
+    assert "total_from_single_amount_tax" not in result.corrections
+
+
 def test_pipeline_does_not_use_a_lone_subtotal_as_the_total(tmp_path):
     image = _png(tmp_path / "card.png")
     engine = FakeEngine(

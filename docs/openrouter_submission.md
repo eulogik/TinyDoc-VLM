@@ -1,5 +1,10 @@
 # TinyDoc-VLM — OpenRouter Submission Guide
 
+> **WITHDRAWN — DO NOT PUBLISH.** This guide describes the retired 256M research
+> checkpoint (OCRBench 0.0%, 999 scored of 1000 attempted), not the shipped
+> product. The current package is `tinydoc` 0.3.2 with local Qwen VL readers.
+> Kept for provenance only.
+
 ## 1. Model Details
 
 | Field | Value |

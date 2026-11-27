@@ -30,10 +30,10 @@ import json
 import re
 import tempfile
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
-from collections.abc import Sequence
 
 from .evidence import attach_evidence
 from .ocr_totals import apply_totals, read_totals
@@ -894,6 +894,7 @@ class InvoicePipeline:
         max_px: int = 1400,
         retry_tax_px: int = 0,
         with_ocr_totals: bool = True,
+        with_total_fallback: bool = True,
         with_evidence: bool = True,
         num_predict: int = 2048,
         hint: str = "",
@@ -904,6 +905,9 @@ class InvoicePipeline:
         ``retry_tax_px`` enables a targeted second read of the final page at a
         higher resolution when the merged tax is structurally implausible (see
         :func:`tax_retry_reason`). It is opt-in and never runs on every page.
+        ``with_total_fallback`` controls the deterministic lone-tax total
+        reclassification (on by default); pass False to leave a missing total
+        missing instead of inferring it from a printed ``Taxa`` amount.
         """
         started = time.time()
         source_text = str(source)
@@ -981,7 +985,7 @@ class InvoicePipeline:
                     corrections.append("tax_from_high_res_retry")
 
             total_fallback = None
-            if not page_records[-1].get("error"):
+            if with_total_fallback and not page_records[-1].get("error"):
                 total_fallback = apply_single_amount_total_fallback(merged)
             if total_fallback:
                 corrections.append(total_fallback["trigger"])

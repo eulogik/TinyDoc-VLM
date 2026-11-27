@@ -50,7 +50,7 @@ overlays, and the SDK/CLI.
 
 ## 2. Architecture
 
-<img src="assets/architecture.svg" alt="TinyDoc architecture: input document, local tier router, Qwen readers, schema prompt, trust layer, cited JSON output" width="100%">
+<img src="assets/architecture.svg" alt="TinyDoc architecture: input document, local engine selector, Qwen readers, schema prompt, trust layer, cited JSON output" width="100%">
 
 A document image is sent to a local VLM with a schema-driven prompt. The raw
 response is parsed and sanitized, validated against a JSON Schema, aligned to

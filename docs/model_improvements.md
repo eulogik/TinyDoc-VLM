@@ -1,5 +1,10 @@
 # TinyDoc-VLM: Competitive Analysis & Improvement Plan
 
+> **WITHDRAWN — DO NOT PUBLISH.** This is a pre-pivot plan dated 2026-07-16,
+> before the 256M checkpoint was retired. Its targets were not measured. The
+> shipped product is `tinydoc` 0.3.2; see `docs/BENCHMARKS.md` for current
+> artifacts. Kept for provenance only.
+
 **Date:** 2026-07-16
 **Goal:** Close the gap with SOTA document VLMs (GLM-OCR, DeepSeek-OCR-2, Unlimited-OCR) by a *good margin* while keeping the ≤256M / CPU-friendly advantage.
 

@@ -3,19 +3,29 @@
     "rewritten": "2026-09-24",
     "policy": "Every score in `measured` recomputes from a committed artifact under `evaluation/`. Scores in `legacy_unverified` were never measured \u2014 no artifacts exist \u2014 and MUST NOT be cited, published, or pitched.",
     "scorer": "evaluation/phase0/metrics.py for receipts; the benchmark's own scorer for invoices; ANLS for DocVQA",
-    "updated": "2026-11-12",
+    "updated": "2026-11-27",
     "pipeline_note": "The 10/10 multipage entry is a pipeline result: deterministic OCR reads the printed subtotal/tax/total and the VLM reads headers and line items. It is not a pure VLM score.",
-    "degraded_note": "The degraded multipage entry uses a deterministic photo/scan copy of the same 10 synthetic documents. 8/10 completed; 2 page failures are reported, not hidden."
+    "degraded_note": "The degraded multipage entry uses a deterministic photo/scan copy of the same 10 synthetic documents. 8/10 completed; 2 page failures are reported, not hidden.",
+    "sroie_note": "Clean-100 is public-train-derived, not an external benchmark; the original 100-doc set is 60% leaked. The superseded 0.87 entry is kept only for provenance."
   },
   "measured": [
     {
-      "name": "SROIE receipt extraction",
+      "name": "SROIE receipt extraction (clean-100, Qwen2.5-VL-3B)",
       "system": "TinyDoc pipeline (ollama:qwen2.5vl:3b)",
       "metric": "Field F1 (company, date, address, total)",
-      "score": 0.87,
+      "score": 0.9475,
       "n": 100,
-      "artifact": "evaluation/phase0/results/scores_ollama.json",
-      "notes": "schema_valid 1.000; per-field hit: company 0.85, date 0.94, address 0.72, total 0.97"
+      "artifact": "evaluation/phase0/results/scores_pipeline_ollama_qwen2.5vl_3b_clean_ctx8k.json",
+      "notes": "schema_valid 1.000; 14.1 s/doc mean. clean-100 is a duplicate-filtered split of the public SROIE train pool, not an external benchmark; 60% of the original 100-doc set is in public train. Qwen3-VL-2B scores 0.9200 on the same set."
+    },
+    {
+      "name": "SROIE receipt extraction (clean-100, Qwen3-VL-2B-Instruct)",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct)",
+      "metric": "Field F1 (company, date, address, total)",
+      "score": 0.92,
+      "n": 100,
+      "artifact": "evaluation/phase0/results/scores_pipeline_ollama_qwen3-vl_2b-instruct_clean_ctx8k.json",
+      "notes": "schema_valid 1.000; ~7.0 s/doc mean; 2x faster than 3B. Same public-train-derived clean-100 caveat; not an external benchmark."
     },
     {
       "name": "SROIE receipt extraction",
@@ -24,7 +34,7 @@
       "score": 0.376,
       "n": 100,
       "artifact": "evaluation/phase0/results/scores_ppocr_heuristics.json",
-      "notes": "the free local competitor \u2014 same 100 docs, same scorer"
+      "notes": "the free local competitor - same 100 docs, same scorer"
     },
     {
       "name": "SROIE receipt extraction",
@@ -32,7 +42,8 @@
       "metric": "Field F1",
       "score": 0.227,
       "n": 100,
-      "artifact": "evaluation/phase0/results/scores_ocr_regex.json"
+      "artifact": "evaluation/phase0/results/scores_ocr_regex.json",
+      "notes": "same 100 docs, same scorer"
     },
     {
       "name": "SROIE receipt extraction",
@@ -40,7 +51,8 @@
       "metric": "Field F1",
       "score": 0.33,
       "n": 100,
-      "artifact": "evaluation/phase0/results/scores_smolvlm2.json"
+      "artifact": "evaluation/phase0/results/scores_smolvlm2.json",
+      "notes": "first-party research baseline; retired"
     },
     {
       "name": "FUNSD transfer probe",
@@ -49,26 +61,26 @@
       "score": 0.352,
       "n": 50,
       "artifact": "evaluation/phase0/results/scores_funsd_ollama.json",
-      "notes": "form\u2192receipt-shaped keys; nonstandard gold mapping (date=answers[0]) \u2014 a probe, not a leaderboard number"
+      "notes": "form->receipt-shaped keys; nonstandard gold mapping (date=answers[0]) - a probe, not a leaderboard number"
     },
     {
-      "name": "OCRBench",
+      "name": "OCRBench (retired research checkpoint)",
       "system": "TinyDoc-VLM-256M research checkpoint",
       "metric": "Accuracy (strict)",
       "score": 0.0,
-      "n": 1000,
+      "n": 999,
       "artifact": "evaluation/phase0/results/ocrbench_256m_full.json",
-      "notes": "all 10 categories; model degenerates under every prompt incl. exact training format \u2014 checkpoint retired from performance claims"
+      "notes": "999 scored of 1000 attempted (1 loader error); all 10 categories; model degenerates under every prompt incl. exact training format - checkpoint retired from performance claims"
     },
     {
       "name": "Evidence anchoring (post A/B)",
-      "system": "PP-OCR word boxes \u2192 locate_field_evidence",
+      "system": "PP-OCR word boxes -> locate_field_evidence",
       "metric": "Coverage / gold-in-quote",
       "score": 0.798,
-      "secondary_score": 0.535,
       "n": 100,
       "artifact": "evaluation/phase0/results/evidence_ab.json",
-      "notes": "tesseract arm: coverage 0.668, gold-in-quote 0.415 \u2014 RapidOCR adopted on measured win"
+      "notes": "tesseract arm: coverage 0.668, gold-in-quote 0.415 - RapidOCR adopted on measured win; coverage is below the 0.90 gate and gold-in-quote is 0.535",
+      "secondary_score": 0.535
     },
     {
       "name": "SROIE receipt extraction (verified-clean set)",
@@ -77,16 +89,25 @@
       "score": 0.6028,
       "n": 100,
       "artifact": "evaluation/phase0/results/scores_product_hybrid_clean.json",
-      "notes": "schema_valid 0.93; per-field hit: company 0.49, date 0.77, address 0.37, total 0.76; paired win vs VLM alone 31/8/61 (p=0.0003); latency mean ~8.0s/doc; ship-bar decision: no_ship (address<0.50) in v2_product_decision.json"
+      "notes": "schema_valid 0.93; per-field hit: company 0.49, date 0.77, address 0.37, total 0.76; address paired 31/7/62 (p=0.00012); per-doc F1 32/7/61; ~8.0 s/doc; shipped v2.0 2026-10-07, superseded by the Qwen engine path"
     },
     {
-      "name": "Invoice extraction (synthetic, page 1)",
+      "name": "Invoice extraction (synthetic, page 1, Qwen3-VL-2B-Instruct)",
       "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct)",
       "metric": "Key-header accuracy / fully correct",
       "score": 0.9353,
       "n": 181,
       "artifact": "evaluation/invoice/results/summary_invoice_qwen3-vl_2b_instruct.json",
-      "notes": "93.5% key-header, 71.8% fully correct; synthetic vendor-made benchmark, page 1 only; not real invoices"
+      "notes": "93.5% key-header, 71.8% fully correct, 0.904 line F1, 16.1 s/doc; synthetic vendor-made benchmark, page 1 only; not real invoices"
+    },
+    {
+      "name": "Invoice extraction (synthetic, page 1, Qwen2.5-VL-3B)",
+      "system": "TinyDoc pipeline (ollama:qwen2.5vl:3b)",
+      "metric": "Key-header accuracy / fully correct",
+      "score": 0.9188,
+      "n": 181,
+      "artifact": "evaluation/invoice/results/summary_invoice_qwen2.5vl_3b.json",
+      "notes": "91.9% key-header, 65.7% fully correct, 0.929 line F1, 26.5 s/doc; synthetic vendor-made benchmark, page 1 only; the 2B-vs-3B tier diff is not significant (p=0.092)"
     },
     {
       "name": "Invoice multipage (all pages)",
@@ -107,15 +128,6 @@
       "notes": "93.3% key-header, 6/10 fully correct, 0.848 line F1, 0 parse errors; ~2x slower; n=10 descriptive"
     },
     {
-      "name": "DocVQA reading probe",
-      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct)",
-      "metric": "Single-reference ANLS / exact match",
-      "score": 0.8294,
-      "n": 200,
-      "artifact": "evaluation/docvqa/results/summary_docvqa_qwen3-vl_2b_instruct.json",
-      "notes": "0.829 ANLS, 0.765 exact, 0 errors; public images may be in pretraining; single reference, not a leaderboard score"
-    },
-    {
       "name": "Invoice multipage (page-wise + OCR totals)",
       "system": "TinyDoc page-wise runner + deterministic OCR total reconciliation",
       "metric": "Key-header accuracy / fully correct / line F1",
@@ -132,10 +144,56 @@
       "n": 8,
       "artifact": "evaluation/invoice/results/summary_invoice_qwen3-vl_2b_mp_pagewise_degraded_ocr.json",
       "notes": "8/10 documents completed; 98.6% key-header (71/72), 7/8 fully correct, 0.795 line F1, 0/8 all lines right, 2 page failures (malformed JSON + Ollama HTTP 500), OCR consistent on all 10 degraded final pages; exact 95% CI 47.3-99.7%; n=10 degraded, descriptive"
+    },
+    {
+      "name": "Real Portuguese receipts/invoices (seed-43 holdout, five fields)",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct, 1400 px, preserve-printed-total merge)",
+      "metric": "Field accuracy / fully correct",
+      "score": 0.7199,
+      "n": 100,
+      "artifact": "evaluation/invoice/results/summary_invoice_pt_holdout100_1400_full.json",
+      "notes": "419/582 = 72.0% field, 22/100 fully correct, 15/84 all six; five fields only; real phone photos, CC BY 4.0; not B2B supplier invoices. Development seed-42: 74.2% / 18."
+    },
+    {
+      "name": "Targeted high-resolution tax retry (seed-44, opt-in)",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct, 1400 px + 2400 px final-page retry)",
+      "metric": "Field accuracy / tax",
+      "score": 0.7211,
+      "n": 100,
+      "artifact": "evaluation/invoice/results/summary_invoice_pt_retry100_1400_retry2400.json",
+      "notes": "401/570 = 70.4% -> 411/570 = 72.1% field; tax 51/82 -> 61/82; fully correct 19 -> 21; 23/100 triggered, 12 applied, 0 field regressions; opt-in (--retry-tax-px 2400)"
+    },
+    {
+      "name": "Lone-tax total fallback (seed-44 replay + toll28 stress)",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct, deterministic fallback)",
+      "metric": "Field accuracy",
+      "score": 0.7088,
+      "n": 100,
+      "artifact": "evaluation/invoice/results/total_fallback_replay_pt_retry100.json",
+      "notes": "401/570 -> 404/570 field; total 68 -> 71; fully 19 -> 22; 3/3 triggers correct. Targeted 28-document toll/parking stress: 111/139 -> 114/139, fully 4 -> 7, 3/3 correct. Seed-45 representative sample triggered 0 times. Targeted probe, not a population estimate.",
+      "secondary_score": 0.8201
+    },
+    {
+      "name": "Tax retry + lone-tax total fallback (seed-44 replay)",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct, both levers)",
+      "metric": "Field accuracy / fully correct",
+      "score": 0.7263,
+      "n": 100,
+      "artifact": "evaluation/invoice/results/total_fallback_replay_pt_retry100_with_tax_retry.json",
+      "notes": "411/570 -> 414/570 = 72.6%; fully correct 21 -> 24; tax 61/82; total 71/100. This is a seed-44 replay, not the published seed-43 held-out headline (72.0% / 22-of-100)."
+    },
+    {
+      "name": "DocVQA reading probe",
+      "system": "TinyDoc pipeline (ollama:qwen3-vl:2b-instruct)",
+      "metric": "Single-reference ANLS / exact match",
+      "score": 0.8294,
+      "n": 200,
+      "artifact": "evaluation/docvqa/results/summary_docvqa_qwen3-vl_2b_instruct.json",
+      "notes": "0.829 ANLS, 0.765 exact, 0 errors; public images may be in pretraining; single reference, not a leaderboard score"
     }
   ],
   "legacy_unverified": {
-    "warning": "WITHDRAWN 2026-09-24 \u2014 dated 2026-06-25, zero artifacts, never reproduced. OCRBench was later measured at 0.0% (n=1000). Kept only for provenance of earlier claims.",
+    "warning": "WITHDRAWN 2026-09-24 - dated 2026-06-25, zero artifacts, never reproduced. OCRBench was later measured at 0.0% (999 scored of 1000 attempted; 1 loader error). Kept only for provenance of earlier claims.",
     "benchmarks": [
       {
         "name": "DocVQA",
@@ -145,7 +203,7 @@
       {
         "name": "OCRBench",
         "score": 60.8,
-        "status": "contradicted_by_measurement_0.0_n1000"
+        "status": "contradicted_by_measurement_0.0_n999_scored"
       },
       {
         "name": "FUNSD",
@@ -173,5 +231,17 @@
         "status": "unverified_no_artifacts"
       }
     ]
-  }
+  },
+  "superseded": [
+    {
+      "name": "SROIE receipt extraction (original 100-doc set, superseded)",
+      "system": "TinyDoc pipeline (ollama:qwen2.5vl:3b)",
+      "metric": "Field F1 (company, date, address, total)",
+      "score": 0.87,
+      "n": 100,
+      "artifact": "evaluation/phase0/results/scores_ollama.json",
+      "notes": "SUPERSEDED: the original 100-doc set is 60% leaked (61/100 in public SROIE train). Do not use as the headline; use the clean-100 0.9475/0.9200 entries.",
+      "status": "superseded"
+    }
+  ]
 }

@@ -1,29 +1,29 @@
-import time
-import re
 import json
 import logging
+import re
+import time
 from pathlib import Path
-from typing import Union, Dict, Any, Optional, List
+from typing import Optional, Union
 
-from PIL import Image
-import torch
 import numpy as np
+import torch
+from PIL import Image
 
 # Try to import from tinydoc_vlm package
 try:
     from tinydoc_vlm import (
+        TinyDocVLMConfig,
         TinyDocVLMForConditionalGeneration,
         TinyDocVLMProcessor,
-        TinyDocVLMConfig
     )
 except ImportError:
     # If running from inside the repository and not installed as package
     import sys
     sys.path.insert(0, str(Path(__file__).parent.parent.parent))
     from tinydoc_vlm import (
+        TinyDocVLMConfig,
         TinyDocVLMForConditionalGeneration,
         TinyDocVLMProcessor,
-        TinyDocVLMConfig
     )
 
 from .models import ExtractionResult, QAResult, TableResult

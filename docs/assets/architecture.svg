@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
   <title id="title">TinyDoc Engine architecture</title>
-  <desc id="desc">A document enters a local tier router, runs through Qwen3-VL 2B or Qwen2.5-VL 3B with a schema prompt, then a trust layer adds schema validation, OCR-span evidence, field calibration, and review routing before cited JSON is returned.</desc>
+  <desc id="desc">A document enters a local engine selector, runs through Qwen3-VL 2B or Qwen2.5-VL 3B with a schema prompt, then a trust layer adds schema validation, OCR-span evidence, field calibration, and review routing before cited JSON is returned.</desc>
   <rect width="1200" height="640" fill="#F4F6F2"/>
 
   <text x="64" y="62" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="30" font-weight="600" fill="#0E1A24">TinyDoc</text>

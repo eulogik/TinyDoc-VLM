@@ -209,7 +209,7 @@ correct; the two 8-page failures are counted in the 71.1% / 4/10 headline.
 **Read this as:** reading every page fixes document-wide key headers on 4 of 10
 synthetic invoices and moves fully-correct from 0/10 to 4/10, but it does **not**
 make multipage invoices straight-through: two 8-page files fail, line items are
-unreliable, and 6/10 still miss at least one key header field. The 0.3.0 SDK
+unreliable, and 6/10 still miss at least one key header field. The 0.3.2 SDK
 preview exposes the page-wise path, but it is a probe-quality feature. Artifacts:
 `evaluation/invoice/results/`.
 
@@ -285,7 +285,7 @@ improved 6 / regressed 0 (p=0.03125), fully correct gained 6 / lost 0
 the main multipage bottlenecks. Page-wise reading fixes the runaway, nearly
 triples line-item F1, and deterministic reconciliation closes the monetary
 fields on this probe. It is still not straight-through: line items, latency, and
-real-invoice transfer remain open. The 0.3.0 SDK preview exposes the page-wise
+real-invoice transfer remain open. The 0.3.2 SDK preview exposes the page-wise
 path; that is not a production multipage claim. Artifacts:
 `evaluation/invoice/results/summary_invoice_qwen3-vl_2b_mp_pagewise_ocr.json`,
 `compare_invoice_pagewise_vs_ocr_2b.json`,
