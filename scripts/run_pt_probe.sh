@@ -4,6 +4,9 @@
 # Usage:
 #   scripts/run_pt_probe.sh <tag> <manifest> [num_predict] [limit]
 #
+# Set TINYDOC_MODEL to override the reader (default qwen3-vl:2b-instruct), e.g.
+#   TINYDOC_MODEL=qwen2.5vl:3b scripts/run_pt_probe.sh pt_holdout100_ab_3b ...
+#
 # The watchdog checks free+inactive+speculative memory every 10 s and kills the
 # runner below TINYDOC_MIN_FREE_MB (default 800). This is a 16 GB M4; sustained
 # 7B-on-MPS generation has crashed it before, and the 2B multipage run hit
@@ -23,6 +26,7 @@ PREDS="$RESULTS/preds_invoice_${TAG}.json"
 LOG="$RESULTS/run_${TAG}.log"
 MIN_FREE_MB="${TINYDOC_MIN_FREE_MB:-800}"
 PROMPT_VERSION="${TINYDOC_PROMPT_VERSION:-1}"
+MODEL="${TINYDOC_MODEL:-qwen3-vl:2b-instruct}"
 PAGESIZE="$(sysctl -n hw.pagesize)"
 
 mkdir -p "$RESULTS"
@@ -31,7 +35,7 @@ mkdir -p "$RESULTS"
 ARGS=(
   python3 "$ROOT/evaluation/invoice/run_invoice_pagewise.py"
   --manifest "$MANIFEST"
-  --model qwen3-vl:2b-instruct
+  --model "$MODEL"
   --out "$ROWS"
   --preds "$PREDS"
   --prompt-version "$PROMPT_VERSION"
@@ -64,7 +68,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "run tag=$TAG pid=$PID min_free_mb=$MIN_FREE_MB" | tee -a "$LOG"
+echo "run tag=$TAG pid=$PID model=$MODEL min_free_mb=$MIN_FREE_MB" | tee -a "$LOG"
 while kill -0 "$PID" 2>/dev/null; do
   FREE_MB="$(vm_stat | awk -v ps="$PAGESIZE" '
     /Pages free/        {gsub(/\./,"",$3); free=$3}

@@ -146,6 +146,25 @@ function gateClaims() {
   if (!/malformed JSON/.test(bench) || !/HTTP 500/.test(bench)) {
     bad.push("BENCHMARKS.md missing the degraded page-failure disclosure");
   }
+  if (!/Legacy original 100-doc/.test(bench)) {
+    bad.push("BENCHMARKS.md does not separate the 60%-leaked set into a legacy section");
+  }
+  if (bench.indexOf("0.870") !== -1 && bench.indexOf("0.870") < bench.indexOf("0.9475")) {
+    bad.push("BENCHMARKS.md still headlines the 60%-leaked 0.870 before clean-100 0.9475");
+  }
+  if (/SHIPPED v2\.0/.test(bench)) {
+    bad.push("BENCHMARKS.md still labels the opt-in hybrid_2p2b path as the shipped product");
+  }
+
+  for (const surface of ["docs/MODEL_CARD.md", "docs/llms.txt", "docs/index.html"]) {
+    const p = path.join(ROOT, surface);
+    if (!existsSync(p)) { bad.push(`${surface} missing`); continue; }
+    const text = readFileSync(p, "utf8");
+    for (const stale of ["31/8/61", "tier router", "228 passed", "SHIPPED v2.0"]) {
+      if (text.includes(stale)) bad.push(`${surface} still says ${stale}`);
+    }
+    if (text.includes("0.870")) bad.push(`${surface} still cites the leaked 0.870 headline`);
+  }
 
   const drafts = ["docs/paper.md", "docs/pitch_deck.md", "docs/reddit_post.md",
                   "docs/twitter_thread.md", "docs/launch_announcement.md",

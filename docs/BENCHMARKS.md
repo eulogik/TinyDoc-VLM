@@ -45,48 +45,61 @@ from the dedicated runners below, never from `evaluate.py`.*
 
 ## 2. Shipped product: grounded extraction pipeline (measured)
 
-All rows: same 100 held-out SROIE receipt images, same scorer
-(`evaluation/phase0/metrics.py`, field-level P/R/F1 over company/date/address/total).
+### Headline: clean-100 SROIE
 
-> ⚠️ **The 100-doc SROIE set is NOT a clean held-out set** (`eval_leakage_audit.json`):
-> 60% of its receipts also appear in the public SROIE *train* split (perceptual match across two
-> resamplers; exact hashing missed the re-encoded duplicates). Absolute scores are optimistically biased for any
-> model trained on public SROIE, possibly including the evaluated 3B. The **paired** pipeline-vs-baseline
-> comparison is still apples-to-apples because every engine saw the identical documents.
-> A verified-clean 100-doc set (`sroie_eval_clean.json`) is the bar for first-party models.
+Clean-100 (`sroie_public_train_clean`) is a duplicate-filtered split of the
+public SROIE train pool. It is not an external test set, but it is the bar for
+first-party claims and the source of the headline numbers.
 
 | System | Field F1 | Notes / artifact |
 |---|---|---|
-| **TinyDoc pipeline (`ollama:qwen2.5vl:3b`, free & local)** | **0.870** | `results/scores_ollama.json` — schema 1.000, address 0.72 |
-| PP-OCR (RapidOCR ONNX) + heuristics | 0.376 | `results/scores_ppocr_heuristics.json` — the free-competitor baseline |
+| **Qwen2.5-VL-3B behind the TinyDoc pipeline (`ollama:qwen2.5vl:3b`, free & local)** | **0.9475** | `results/scores_pipeline_ollama_qwen2.5vl_3b_clean_ctx8k.json` — address 0.86, schema 1.000, 0 errors |
+| **Qwen3-VL-2B-Instruct behind the TinyDoc pipeline (`ollama:qwen3-vl:2b-instruct`)** | **0.9200** | `results/scores_pipeline_ollama_qwen3-vl_2b-instruct_clean_ctx8k.json` — address 0.84, schema 1.000, 0 errors, 2.0× faster than 3B |
+
+> **2026-11-06 correction (pilot artifacts):** the earlier **0.928** 3B row was
+> depressed by five Ollama HTTP-400 context rejections on 2481×3508 scans
+> (Ollama defaults to 4096 tokens). With `TINYDOC_OLLAMA_NUM_CTX=8192`, the same
+> 3B engine scores **0.9475** (address 0.86, schema 1.00, 0 errors) and
+> Qwen3-VL-2B-Instruct scores **0.9200** (address 0.84, 2.0× faster). The pilot
+> artifacts are committed and verified by `recompute_scores.py`; analysis in
+> `docs/v3_plan.md`.
+
+### Legacy original 100-doc SROIE set (60% leaked; historical only)
+
+This set is not a clean held-out set (`eval_leakage_audit.json`): 60% of its
+receipts also appear in the public SROIE *train* split (perceptual match across
+two resamplers; exact hashing missed the re-encoded duplicates). Absolute scores
+are optimistically biased. The paired comparison was apples-to-apples because
+every engine saw the same documents, but these rows must never be cited as
+current product performance.
+
+| System | Field F1 | Notes / artifact |
+|---|---|---|
+| TinyDoc pipeline (`ollama:qwen2.5vl:3b`, free & local) | 0.870 | `results/scores_ollama.json` — **superseded by the clean-100 0.9475** |
+| PP-OCR (RapidOCR ONNX) + heuristics | 0.376 | `results/scores_ppocr_heuristics.json` — free-competitor baseline on the same leaked set |
 | SmolVLM2-500M local baseline | 0.330 | `results/scores_smolvlm2.json` |
 | Tesseract + regex | 0.227 | `results/scores_ocr_regex.json` |
 
-First-party edge track (verified-clean 100, `results/sroie_eval_clean.json`):
+Per-field hit rates on that leaked set (pipeline vs PP-OCR+heuristics): company
+0.85 vs 0.28, date 0.94 vs 0.52, address 0.72 vs 0.03, total 0.97 vs 0.60.
+
+### First-party edge track (verified-clean 100, `results/sroie_eval_clean.json`)
 
 | System | Field F1 | Notes / artifact |
 |---|---|---|
-| **Hybrid v2 product path (`hybrid_2p2b`: MLX SmolVLM2-2.2B 4-bit + tesseract F3 address)** | **0.603 — SHIPPED v2.0 (2026-10-07)** | `results/scores_product_hybrid_clean.json` — schema 0.93, address 0.37 (beta, bar amended 0.50→0.35 with sign-off), address paired 31/7/62 (p=0.00012), per-doc F1 32/7/61, ~8s/doc; decision `results/v2_product_decision.json` |
+| Hybrid v2 path (`hybrid_2p2b`: MLX SmolVLM2-2.2B 4-bit + tesseract F3 address) | **0.603 — historical v2 product path (2026-10-07), opt-in; not the current default** | `results/scores_product_hybrid_clean.json` — schema 0.93, address 0.37 (beta, bar amended 0.50→0.35 with sign-off), address paired 31/7/62 (p=0.00012), per-doc F1 32/7/61, ~8s/doc; decision `results/v2_product_decision.json` |
 | SmolVLM2-2.2B zero-shot (MLX 4-bit) | 0.536 | `results/scores_smolvlm2-2.2b_base_clean.json` — address 0.13 |
 | 2.2B LoRA SFT (gold / distill / r32 / 768px) | 0.535–0.540 | five configs, paired ≤5/5/90 vs base — SFT moves nothing; address 0.15–0.18 |
-| 3B re-measured on clean-100 (reference, not shippable first-party) | 0.928 → **0.9475** | `results/scores_pipeline_ollama_qwen2.5vl_3b_clean.json` had 5 HTTP-400 context rejections; corrected 8k-context rerun `results/scores_pipeline_ollama_qwen2.5vl_3b_clean_ctx8k.json` — address 0.86, schema 1.00, 0 errors |
-| Qwen3-VL-2B-Instruct (fast tier, reference) | **0.9200** | `results/scores_pipeline_ollama_qwen3-vl_2b-instruct_clean_ctx8k.json` — address 0.84, schema 1.00, 0 errors, 2.0× faster than 3B |
 
-Per-field hit rates (pipeline vs PP-OCR+heuristics): company 0.85 vs 0.28, date 0.94 vs 0.52,
-address 0.72 vs 0.03, total 0.97 vs 0.60.
-
-> **2026-11-06 correction (pilot artifacts):** the earlier **0.928** 3B row was depressed by
-> five Ollama HTTP-400 context rejections on 2481×3508 scans (Ollama defaults to 4096 tokens).
-> With `TINYDOC_OLLAMA_NUM_CTX=8192`, the same 3B engine scores **0.9475** (address 0.86, schema
-> 1.00, 0 errors) and Qwen3-VL-2B-Instruct scores **0.9200** (address 0.84, 2.0× faster).
-> The pilot artifacts are committed and verified by `recompute_scores.py`; analysis in
-> `docs/v3_plan.md`.
+The current Qwen 3B/2B readers are the reference rows in the headline table
+above; they are third-party models behind the TinyDoc pipeline, not
+first-party checkpoints.
 
 Supporting product metrics (n=100):
 
 | Metric | Score | Artifact |
 |---|---|---|
-| Schema validity | 1.000 | `results/scores_ollama.json` |
+| Schema validity | 1.000 | `results/scores_pipeline_ollama_qwen2.5vl_3b_clean_ctx8k.json` |
 | Evidence coverage (RapidOCR, after A/B) | 0.798 | `results/evidence_ab.json` |
 | Evidence quote contains gold value | 0.535 | `results/evidence_ab.json` (tesseract arm: 0.668 / 0.415 → RapidOCR adopted) |
 | Confidence ECE, field, 3B, evidence off (eval path) | **0.545** | `results/confidence_probe_qwen2.5vl_3b_clean.json` — constant 0.4025 |
