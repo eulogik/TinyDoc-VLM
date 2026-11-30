@@ -5,6 +5,11 @@ seed-43 holdout. Both are 100-document, five-field real-document probes. This is
 not the nine-field synthetic invoice benchmark, not a B2B supplier-invoice
 benchmark, and not an external leaderboard.
 
+**Reader A/B (2026-11-30):** the seed-43 holdout was run once with each reader.
+2B scores **72.0%** and 3B **67.9%** field accuracy (+4.1 points; document-level
+McNemar p=0.049). The ordering is opposite to SROIE clean-100. Method, per-field
+results, and caveats: [PT_READER_AB.md](PT_READER_AB.md).
+
 ## Setup
 
 | | |

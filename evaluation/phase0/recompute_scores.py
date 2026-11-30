@@ -968,6 +968,100 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             failures.append(f"real PT holdout check errored: {exc}")
 
+    # Paired reader A/B on the same frozen seed-43 holdout (2B vs 3B, 2026-11-30).
+    ab_scores = {
+        "2b": ROOT.parent / "invoice/results/scores_invoice_pt_holdout100_1400_ab_2b.json",
+        "3b": ROOT.parent / "invoice/results/scores_invoice_pt_holdout100_1400_ab_3b.json",
+    }
+    ab_summaries = {
+        "2b": ROOT.parent / "invoice/results/summary_invoice_pt_holdout100_1400_ab_2b.json",
+        "3b": ROOT.parent / "invoice/results/summary_invoice_pt_holdout100_1400_ab_3b.json",
+    }
+    ab_compare = ROOT.parent / "invoice/results/compare_pt_readers_holdout100_3b_vs_2b.json"
+    ab_audits = {
+        "2b": ROOT.parent / "invoice/results/audit_invoice_pt_holdout100_1400_ab_2b.json",
+        "3b": ROOT.parent / "invoice/results/audit_invoice_pt_holdout100_1400_ab_3b.json",
+    }
+    ab_missing = [
+        path.name
+        for path in (*ab_scores.values(), *ab_summaries.values(), *ab_audits.values(), ab_compare)
+        if not path.exists()
+    ]
+    if ab_missing:
+        failures.append(f"real PT reader A/B artifacts missing: {ab_missing}")
+    else:
+        try:
+            ab_sc = {name: json.loads(path.read_text()) for name, path in ab_scores.items()}
+            ab_sum = {name: json.loads(path.read_text()) for name, path in ab_summaries.items()}
+            ab_aud = {name: json.loads(path.read_text()) for name, path in ab_audits.items()}
+            ab_cmp = json.loads(ab_compare.read_text())
+
+            def _counts(scores: dict) -> tuple[int, int, int, dict]:
+                docs = scores.get("documents") or []
+                correct = sum(
+                    1
+                    for doc in docs
+                    for item in (doc.get("fields") or {}).values()
+                    if item.get("correct")
+                )
+                scored = sum(len(doc.get("fields") or {}) for doc in docs)
+                fully = sum(1 for doc in docs if doc.get("fully_correct"))
+                per = {}
+                for doc in docs:
+                    for name, item in (doc.get("fields") or {}).items():
+                        bucket = per.setdefault(name, [0, 0])
+                        bucket[1] += 1
+                        bucket[0] += int(bool(item.get("correct")))
+                return correct, scored, fully, per
+
+            c2, s2, f2, p2 = _counts(ab_sc["2b"])
+            c3, s3, f3, p3 = _counts(ab_sc["3b"])
+            expect_3b = {
+                "currency": [100, 100],
+                "invoice_date": [93, 98],
+                "invoice_number": [36, 98],
+                "tax": [37, 91],
+                "total": [84, 100],
+                "vendor_name": [45, 95],
+            }
+            expected_hold = {
+                "currency": [96, 100],
+                "invoice_date": [91, 98],
+                "invoice_number": [41, 98],
+                "tax": [59, 91],
+                "total": [76, 100],
+                "vendor_name": [56, 95],
+            }
+            ab_ok = (
+                (c2, s2, f2) == (419, 582, 22)
+                and (c3, s3, f3) == (395, 582, 13)
+                and p2 == expected_hold
+                and p3 == expect_3b
+                and ab_cmp["summary"]["candidate"]["field_correct"] == 419
+                and ab_cmp["summary"]["baseline"]["field_correct"] == 395
+                and abs(float(ab_cmp["summary"]["delta_field_accuracy"]) - 0.04123711340206182)
+                < 1e-9
+                and ab_cmp["paired_documents"]["candidate_only"] == 13
+                and ab_cmp["paired_documents"]["baseline_only"] == 4
+                and abs(float(ab_cmp["paired_documents"]["p_exact_mcnemar"]) - 0.049041748046875)
+                < 1e-12
+                and ab_aud["2b"].get("failed") == 2
+                and ab_aud["2b"].get("allowed_failed") == 3
+                and ab_aud["3b"].get("failed") == 0
+                and abs(float(ab_sum["2b"]["field_accuracy"]) - 419 / 582) < 1e-9
+                and abs(float(ab_sum["3b"]["field_accuracy"]) - 395 / 582) < 1e-9
+            )
+            print(
+                f"claim: real PT reader A/B -> 2B {c2}/{s2} ({c2 / s2:.4f}) vs "
+                f"3B {c3}/{s3} ({c3 / s3:.4f}), fully {f2} vs {f3}, "
+                f"doc p={ab_cmp['paired_documents']['p_exact_mcnemar']:.4f} "
+                f"-> {'PASS' if ab_ok else 'FAIL'}"
+            )
+            if not ab_ok:
+                failures.append("real PT reader A/B numbers or paired statistics changed")
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"real PT reader A/B check errored: {exc}")
+
     # Prompt pilot: a 30-document development check of two receipt-aware prompts.
     # Both were rejected; v1 remains canonical.
     pilot_manifest = ROOT.parent / "invoice/manifest_pt_pilot30_1400.jsonl"

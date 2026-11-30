@@ -3,7 +3,7 @@
     "rewritten": "2026-09-24",
     "policy": "Every score in `measured` recomputes from a committed artifact under `evaluation/`. Scores in `legacy_unverified` were never measured \u2014 no artifacts exist \u2014 and MUST NOT be cited, published, or pitched.",
     "scorer": "evaluation/phase0/metrics.py for receipts; the benchmark's own scorer for invoices; ANLS for DocVQA",
-    "updated": "2026-11-27",
+    "updated": "2026-11-30",
     "pipeline_note": "The 10/10 multipage entry is a pipeline result: deterministic OCR reads the printed subtotal/tax/total and the VLM reads headers and line items. It is not a pure VLM score.",
     "degraded_note": "The degraded multipage entry uses a deterministic photo/scan copy of the same 10 synthetic documents. 8/10 completed; 2 page failures are reported, not hidden.",
     "sroie_note": "Clean-100 is public-train-derived, not an external benchmark; the original 100-doc set is 60% leaked. The superseded 0.87 entry is kept only for provenance."
@@ -151,8 +151,17 @@
       "metric": "Field accuracy / fully correct",
       "score": 0.7199,
       "n": 100,
-      "artifact": "evaluation/invoice/results/summary_invoice_pt_holdout100_1400_full.json",
-      "notes": "419/582 = 72.0% field, 22/100 fully correct, 15/84 all six; five fields only; real phone photos, CC BY 4.0; not B2B supplier invoices. Development seed-42: 74.2% / 18."
+      "artifact": "evaluation/invoice/results/summary_invoice_pt_holdout100_1400_ab_2b.json",
+      "notes": "419/582 = 72.0% field, 22/100 fully correct, 15/84 all six; 3 error-marked rows counted as wrong (2 hard failures + 1 no-total); five fields only; real phone photos, CC BY 4.0; not B2B supplier invoices. Paired A/B vs 3B on the same frozen manifest: +4.12 points, document McNemar p=0.049. Development seed-42: 74.2% / 18."
+    },
+    {
+      "name": "Real Portuguese receipts/invoices (seed-43 holdout, five fields, Qwen2.5-VL-3B)",
+      "system": "TinyDoc pipeline (ollama:qwen2.5vl:3b, 1400 px, preserve-printed-total merge)",
+      "metric": "Field accuracy / fully correct",
+      "score": 0.6787,
+      "n": 100,
+      "artifact": "evaluation/invoice/results/summary_invoice_pt_holdout100_1400_ab_3b.json",
+      "notes": "395/582 = 67.9% field, 13/100 fully correct, 8/84 all six; 0 hard errors; same frozen manifest and harness as the 2B row. Paired 2B - 3B +4.12 points; document McNemar p=0.049. SROIE clean-100 ranks the other way (3B 0.9475 vs 2B 0.9200)."
     },
     {
       "name": "Targeted high-resolution tax retry (seed-44, opt-in)",
@@ -243,5 +252,94 @@
       "notes": "SUPERSEDED: the original 100-doc set is 60% leaked (61/100 in public SROIE train). Do not use as the headline; use the clean-100 0.9475/0.9200 entries.",
       "status": "superseded"
     }
-  ]
+  ],
+  "reader_ab": {
+    "question": "Does Qwen2.5-VL-3B beat Qwen3-VL-2B-Instruct on real Portuguese phone photos?",
+    "manifest": "evaluation/invoice/manifest_pt_real_holdout100_1400.jsonl",
+    "protocol": "same frozen 100 docs, prompt v1, 1400 px, 8192 ctx, 2048 output, one pass per reader, no retries; 2B has 3 error-marked rows (2 hard failures + 1 no-total), all counted as wrong",
+    "baseline_3b": {
+      "field_correct": 395,
+      "field_scored": 582,
+      "field_accuracy": 0.6787,
+      "fully_correct": 13,
+      "fully_correct_rate": 0.13,
+      "hard_errors": 0,
+      "error_rows": 0
+    },
+    "candidate_2b": {
+      "field_correct": 419,
+      "field_scored": 582,
+      "field_accuracy": 0.7199,
+      "fully_correct": 22,
+      "fully_correct_rate": 0.22,
+      "hard_errors": 2,
+      "error_rows": 3,
+      "soft_no_total": 1
+    },
+    "delta_field_accuracy": 0.04123711340206182,
+    "ci95_document_bootstrap": [
+      0.0017094017094017033,
+      0.08103448275862069
+    ],
+    "paired_fields": {
+      "both_correct": 350,
+      "baseline_only": 45,
+      "candidate_only": 69,
+      "neither_correct": 118,
+      "p_exact_mcnemar": 0.03077632385440321
+    },
+    "paired_documents": {
+      "both_correct": 9,
+      "baseline_only": 4,
+      "candidate_only": 13,
+      "neither_correct": 74,
+      "p_exact_mcnemar": 0.049041748046875
+    },
+    "per_field_2b_vs_3b": {
+      "tax": [
+        59,
+        37,
+        91,
+        0.0003
+      ],
+      "vendor_name": [
+        56,
+        45,
+        95,
+        0.0522
+      ],
+      "invoice_number": [
+        41,
+        36,
+        98,
+        0.3593
+      ],
+      "invoice_date": [
+        91,
+        93,
+        98,
+        0.6875
+      ],
+      "total": [
+        76,
+        84,
+        100,
+        0.1338
+      ],
+      "currency": [
+        96,
+        100,
+        100,
+        0.125
+      ]
+    },
+    "sroie_context": "Clean-100 ranks the opposite way: 3B 0.9475 vs 2B 0.9200 field F1.",
+    "artifact": "evaluation/invoice/results/compare_pt_readers_holdout100_3b_vs_2b.json",
+    "caveats": [
+      "Single 100-document real-Portuguese probe; five fields only; not B2B supplier invoices.",
+      "Document-level McNemar p=0.049 is borderline; the lower bootstrap bound is +0.17 points.",
+      "Field-level p is optimistic because fields cluster within documents; cite the document test.",
+      "No router exists; the SDK caller chooses the reader."
+    ]
+  }
 }

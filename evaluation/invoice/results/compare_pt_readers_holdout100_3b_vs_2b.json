@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "generated": "2026-11-30T09:40:49+00:00",
+    "baseline": {
+      "path": "evaluation/invoice/results/scores_invoice_pt_holdout100_1400_ab_3b.json",
+      "system": "TinyDoc PT reader A/B ab_3b",
+      "run_date": "2026-11-30"
+    },
+    "candidate": {
+      "path": "evaluation/invoice/results/scores_invoice_pt_holdout100_1400_ab_2b.json",
+      "system": "TinyDoc PT reader A/B ab_2b",
+      "run_date": "2026-11-30"
+    },
+    "n_docs": 100,
+    "n_docs_fully_scored": 100,
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 42,
+      "unit": "document"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "field_correct": 395,
+      "field_scored": 582,
+      "field_accuracy": 0.6786941580756014,
+      "fully_correct": 13,
+      "fully_correct_rate": 0.13
+    },
+    "candidate": {
+      "field_correct": 419,
+      "field_scored": 582,
+      "field_accuracy": 0.7199312714776632,
+      "fully_correct": 22,
+      "fully_correct_rate": 0.22
+    },
+    "delta_field_accuracy": 0.04123711340206182,
+    "delta_field_accuracy_ci95_doc_bootstrap": [
+      0.0017094017094017033,
+      0.08103448275862069
+    ]
+  },
+  "paired_fields": {
+    "both_correct": 350,
+    "baseline_only": 45,
+    "candidate_only": 69,
+    "neither_correct": 118,
+    "discordant": 114,
+    "p_exact_mcnemar": 0.03077632385440321
+  },
+  "paired_documents": {
+    "both_correct": 9,
+    "baseline_only": 4,
+    "candidate_only": 13,
+    "neither_correct": 74,
+    "discordant": 17,
+    "p_exact_mcnemar": 0.049041748046875
+  },
+  "per_field": {
+    "currency": {
+      "both_correct": 96,
+      "baseline_only": 4,
+      "candidate_only": 0,
+      "neither_correct": 0,
+      "discordant": 4,
+      "p_exact_mcnemar": 0.125,
+      "baseline_correct": 100,
+      "candidate_correct": 96,
+      "scored": 100
+    },
+    "invoice_date": {
+      "both_correct": 89,
+      "baseline_only": 4,
+      "candidate_only": 2,
+      "neither_correct": 3,
+      "discordant": 6,
+      "p_exact_mcnemar": 0.6875,
+      "baseline_correct": 93,
+      "candidate_correct": 91,
+      "scored": 98
+    },
+    "invoice_number": {
+      "both_correct": 29,
+      "baseline_only": 7,
+      "candidate_only": 12,
+      "neither_correct": 50,
+      "discordant": 19,
+      "p_exact_mcnemar": 0.359283447265625,
+      "baseline_correct": 36,
+      "candidate_correct": 41,
+      "scored": 98
+    },
+    "tax": {
+      "both_correct": 30,
+      "baseline_only": 7,
+      "candidate_only": 29,
+      "neither_correct": 25,
+      "discordant": 36,
+      "p_exact_mcnemar": 0.00031255115754902363,
+      "baseline_correct": 37,
+      "candidate_correct": 59,
+      "scored": 91
+    },
+    "total": {
+      "both_correct": 69,
+      "baseline_only": 15,
+      "candidate_only": 7,
+      "neither_correct": 9,
+      "discordant": 22,
+      "p_exact_mcnemar": 0.13380050659179688,
+      "baseline_correct": 84,
+      "candidate_correct": 76,
+      "scored": 100
+    },
+    "vendor_name": {
+      "both_correct": 37,
+      "baseline_only": 8,
+      "candidate_only": 19,
+      "neither_correct": 31,
+      "discordant": 27,
+      "p_exact_mcnemar": 0.052238985896110535,
+      "baseline_correct": 45,
+      "candidate_correct": 56,
+      "scored": 95
+    }
+  },
+  "caveats": [
+    "Real Portuguese consumer receipts/simplified invoices (seed-43 holdout, five-field subset), not an external leaderboard or B2B supplier invoices.",
+    "Field-level McNemar treats fields as independent and is optimistic; cite the document-level test for a reader claim.",
+    "The bootstrap interval resamples documents, respecting field clustering.",
+    "Both readers must share the manifest, prompt version, resolution, and post-processing; this script does not verify those settings."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "manifest": "evaluation/invoice/manifest_pt_real_holdout100_1400.jsonl",
+  "rows_path": "evaluation/invoice/results/rows_invoice_pt_holdout100_1400_ab_3b.jsonl",
+  "documents": 100,
+  "rows": 100,
+  "missing": [],
+  "failed": 0,
+  "allowed_failed": 0,
+  "failures": [],
+  "merge_sanity": [],
+  "done_reasons": {
+    "stop": 100
+  },
+  "truncated_pages": [],
+  "retry": {
+    "documents": 0,
+    "applied": 0,
+    "errors": [],
+    "p50_latency_ms": null,
+    "items": []
+  },
+  "total_fallback": {
+    "documents": 0,
+    "applied": 0,
+    "items": []
+  },
+  "latency_ms": {
+    "p50": 14548.118472099304,
+    "p90": 18249.468088150024,
+    "n": 100
+  },
+  "tokens": {
+    "prompt_p50": 2288.0,
+    "prompt_max": 2288,
+    "output_p50": 173.5,
+    "output_max": 438
+  }
+}

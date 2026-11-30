@@ -412,6 +412,27 @@ contain the fix; 0.3.1 does, and 72.0% is the held-out result for that shipped
 path. No B2B supplier-invoice claim is supported. Full method and artifacts:
 [`evaluation/invoice/PT_REAL_RESULTS.md`](../evaluation/invoice/PT_REAL_RESULTS.md).
 
+#### Reader A/B on the frozen holdout (2B vs 3B)
+
+Both readers were run once on the same seed-43 manifest, prompt v1, 1400 px,
+8192 context, 2048 output, no retries, under the 800 MB watchdog. The 2B rerun
+reproduced 419/582 exactly, which checks the harness.
+
+| Reader | Field accuracy | Fully correct | All six | Error rows | p50 |
+|---|---:|---:|---:|---:|---:|
+| **Qwen3-VL-2B-Instruct** | **419/582 = 72.0%** | **22/100** | 15/84 | 3 (2 hard + 1 no-total) | 8.7 s |
+| Qwen2.5-VL-3B | 395/582 = 67.9% | 13/100 | 8/84 | 0 | 14.6 s |
+
+Paired: **+4.12 points**, document-clustered bootstrap 95% CI **+0.17 to +8.10**;
+field McNemar 45 vs 69 (p=0.031, optimistic), **document McNemar 4 vs 13
+(p=0.049, cite this)**. The gap is driven by `tax` (2B 59/91 vs 3B 37/91,
+p=0.0003; 3B returns `0.0` on many printed VAT lines). The 3B is better on
+`total` (84/100 vs 76/100) and `currency` (100/100 vs 96/100). SROIE clean-100
+ranks the other way (3B 0.9475, 2B 0.9200), so reader choice is domain-dependent;
+there is no router. Defaults are unchanged: 3B receipts, 2B invoices. Method,
+caveats, and artifacts:
+[`evaluation/invoice/PT_READER_AB.md`](../evaluation/invoice/PT_READER_AB.md).
+
 ### Targeted tax retry (fresh seed-44 validation, 0.3.1)
 
 A whole-document 2400 px rerun was rejected as a default (4.4× latency, total and

@@ -1,0 +1,2661 @@
+{
+  "system": "TinyDoc engine eval (qwen2.5vl:3b)",
+  "run_date": "2026-11-30",
+  "page_mode": "pagewise",
+  "prompt_version": 1,
+  "notes": "Built from saved page-wise rows without dropping merge-sanity flags; see evaluation/invoice/PT_REAL.md",
+  "documents": {
+    "ptreal-company-20210318_124044": {
+      "vendor_name": "Pq.Estacionamento Martim Moniz Lisboa",
+      "invoice_number": "K2190102412",
+      "invoice_date": "2019-01-30",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.4,
+      "tax": 0.0,
+      "total_amount": 5.4,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "HORA DE ENTRADA: 30.01.19 11:30",
+          "amount": null
+        },
+        {
+          "description": "HORA DE SAIDA: 30.01.19 13:54",
+          "amount": null
+        },
+        {
+          "description": "TEMPO P\u00c1RQ.HOR:MIN 0:02:24",
+          "amount": null
+        },
+        {
+          "description": "QUANTIA: EUR 5.40",
+          "amount": 5.4
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210318_205127": {
+      "vendor_name": "STAPLES",
+      "invoice_number": "2795-684",
+      "invoice_date": "2019-01-16",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 293.13,
+      "tax": 0.0,
+      "total_amount": 293.13,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "MILLENNIUM BCP",
+          "amount": 293.13
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210320_164056": {
+      "vendor_name": "BP DUARTE PACHECO",
+      "invoice_number": "27406_004/363327",
+      "invoice_date": "2019-07-25",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 76.85,
+      "tax": 0.0,
+      "total_amount": 76.85,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "S/CHUMBO 95 BOMBA NR: 4",
+          "amount": 76.85
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210320_171557": {
+      "vendor_name": "Restaurante Lobo do Mar",
+      "invoice_number": "FT 1A1901/44",
+      "invoice_date": "2019-03-29",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 22.12,
+      "tax": 2.88,
+      "total_amount": 25.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "2 Uni Cesto p\u00e3o",
+          "amount": 2.0
+        },
+        {
+          "description": "3 Uni Manteiga",
+          "amount": 1.8
+        },
+        {
+          "description": "1 Uni Pate de Sardinh",
+          "amount": 0.9
+        },
+        {
+          "description": "1 Uni Lulinhas fritas",
+          "amount": 6.9
+        },
+        {
+          "description": "1 Uni Batata frita",
+          "amount": 2.6
+        },
+        {
+          "description": "2 Uni Agua 0,75",
+          "amount": 4.4
+        },
+        {
+          "description": "1 Uni Queijinho Alent",
+          "amount": 3.0
+        },
+        {
+          "description": "1 Uni Doce da Casa",
+          "amount": 2.6
+        },
+        {
+          "description": "1 Uni cafe",
+          "amount": 0.8
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210320_171730": {
+      "vendor_name": "Restaurante Lobo do Mar",
+      "invoice_number": "FT 1A1901/44",
+      "invoice_date": "2019-03-29",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 25.0,
+      "tax": 2.88,
+      "total_amount": 25.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "2 Uni Cesto pao",
+          "amount": 2.0
+        },
+        {
+          "description": "3 Uni Manteiga",
+          "amount": 1.8
+        },
+        {
+          "description": "1 Uni Pate de Sardinh 13%",
+          "amount": 0.9
+        },
+        {
+          "description": "1 Uni Lulinhas fritas 13%",
+          "amount": 6.9
+        },
+        {
+          "description": "1 Uni Batata frita",
+          "amount": 2.6
+        },
+        {
+          "description": "2 Uni Aqua 0,75",
+          "amount": 4.4
+        },
+        {
+          "description": "1 Uni Queijinho Alent 13%",
+          "amount": 3.0
+        },
+        {
+          "description": "1 Uni Doce da Casa",
+          "amount": 2.6
+        },
+        {
+          "description": "1 Uni cafe",
+          "amount": 0.8
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210321_120551": {
+      "vendor_name": "BP DUARTE PACHECO",
+      "invoice_number": "27406_004/363327",
+      "invoice_date": "2019-07-25",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 76.85,
+      "tax": 0.0,
+      "total_amount": 76.85,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "S/CHUMBO 95 BOMBA NR: 4",
+          "amount": 76.85
+        },
+        {
+          "description": "47,76 1",
+          "amount": 1609.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210322_122759": {
+      "vendor_name": "CTT Expresso - Servicos Postais e Logistica, S.A.",
+      "invoice_number": "FR CTE2019FR881095603/138",
+      "invoice_date": "2019-03-26",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.9,
+      "tax": 1.36,
+      "total_amount": 7.26,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Para Amarela",
+          "amount": 5.9
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210322_135742": {
+      "vendor_name": "TALHO RESTAURANTE ALXAMA",
+      "invoice_number": "FR 190021/292",
+      "invoice_date": "2019-03-28",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.0,
+      "tax": 2.3,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "0.501 BOLO CACO C/ MANTEIGA",
+          "amount": 1.5
+        },
+        {
+          "description": "0.503 SOBR TIRAMISU",
+          "amount": 1.76
+        },
+        {
+          "description": "0.501 ACOMP BATATA FRITA",
+          "amount": 2.01
+        },
+        {
+          "description": "0.501 ESPETADA ALCATRA",
+          "amount": 5.01
+        },
+        {
+          "description": "0.501 ACOMP ARROZ",
+          "amount": 1.25
+        },
+        {
+          "description": "0.501 SOBR PUDIM FLAN",
+          "amount": 1.5
+        },
+        {
+          "description": "0.501 ESP ENTRECOSTO PORCO",
+          "amount": 3.01
+        },
+        {
+          "description": "0.501 AGUA 3/ GAS GRD",
+          "amount": 1.5
+        },
+        {
+          "description": "0.501 ESPETO DE ANANAS",
+          "amount": 2.46
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210322_164701": {
+      "vendor_name": "galp",
+      "invoice_number": "1766",
+      "invoice_date": "2019-06-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.0,
+      "tax": 0.0,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOLEO SIMPLES",
+          "amount": 20.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210322_172436": {
+      "vendor_name": "Intermarch\u00e9",
+      "invoice_number": "FT 0EAA061219/134",
+      "invoice_date": "2019-06-20",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.32,
+      "tax": 4.67,
+      "total_amount": 24.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "MAQUINA DE CAFE FILT",
+          "amount": 23.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_165310": {
+      "vendor_name": "BRICO MARCH\u00c9",
+      "invoice_number": "FT 0E06011219/4248",
+      "invoice_date": "2019-06-06",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 8.12,
+      "tax": 0.0,
+      "total_amount": 8.12,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHUVEIRO 3J CR. TRAL",
+          "amount": 8.12
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_170326": {
+      "vendor_name": "CASA DAS CHAVES O ALEM\u00c3O",
+      "invoice_number": "19FT 001/652",
+      "invoice_date": "2019-06-05",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 50.9,
+      "tax": 9.52,
+      "total_amount": 50.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHAVES UNIVERSAIS",
+          "amount": 16.2
+        },
+        {
+          "description": "CHAVE 2 ENTRADAS",
+          "amount": 3.5
+        },
+        {
+          "description": "CHAVES DE PONTOS",
+          "amount": 30.0
+        },
+        {
+          "description": "Etiquetas Chaves",
+          "amount": 1.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_172831": {
+      "vendor_name": "FLIKEHOME ALGARVE, LDA",
+      "invoice_number": "VD002.0019944",
+      "invoice_date": "2019-07-26",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 15.1,
+      "tax": 2.82,
+      "total_amount": 17.92,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "JMA-PONTOS AMG10D",
+          "amount": 6.18
+        },
+        {
+          "description": "KEYLINE-CHAVE (GRAV) COR6D",
+          "amount": 3.66
+        },
+        {
+          "description": "SILCA-MER1",
+          "amount": 1.22
+        },
+        {
+          "description": "SILCA-UL052 (L)",
+          "amount": 1.22
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_173522": {
+      "vendor_name": "FLIKEHOME ALG LDA",
+      "invoice_number": "FS 201901209/029843",
+      "invoice_date": "2019-07-16",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 116.63,
+      "tax": 0.0,
+      "total_amount": 116.63,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "RENOVEDOR BOLORES E FUNGOS UHU 0.5L",
+          "amount": 3.99
+        },
+        {
+          "description": "PO ANTI-BARATAS E FORMIGAS 100 GRS",
+          "amount": 2.99
+        },
+        {
+          "description": "FECHO NADIRE A FACE F/ZINC N1",
+          "amount": 4.09
+        },
+        {
+          "description": "MINI CHAVEIRO C/COMB ACCESS CHN5401EURD",
+          "amount": 98.97
+        },
+        {
+          "description": "ARMADILHA P/ BARATAS",
+          "amount": 6.49
+        },
+        {
+          "description": "SACO PLASTICO LEVE UNIDADE",
+          "amount": 0.1
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_174503": {
+      "vendor_name": "F. RAMINHOS & FILHOS, LDA",
+      "invoice_number": "VD002.0011399",
+      "invoice_date": "2019-05-02",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 37.89,
+      "tax": 8.71,
+      "total_amount": 46.6,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "SILCA-CRUZ LC40",
+          "amount": 16.26
+        },
+        {
+          "description": "SILCA-YA31 (GRAV)",
+          "amount": 2.44
+        },
+        {
+          "description": "SILCA-UL051 (GRAV)",
+          "amount": 1.22
+        },
+        {
+          "description": "SILCA-WA1(R) (GRAV)",
+          "amount": 3.66
+        },
+        {
+          "description": "JMA-U5DI",
+          "amount": 3.25
+        },
+        {
+          "description": "JMA-U5DD",
+          "amount": 4.88
+        },
+        {
+          "description": "JMA-PONTOS TE180",
+          "amount": 6.18
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "corrections": [
+        "subtotal_from_total_tax"
+      ]
+    },
+    "ptreal-company-20210323_175637": {
+      "vendor_name": "IKEA",
+      "invoice_number": "FAC 45300520190053/122",
+      "invoice_date": "2019-05-22",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 4.8,
+      "tax": 0.0,
+      "total_amount": 4.8,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "FARGR1K can 25 cl gris branco",
+          "amount": 4.8
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_182221": {
+      "vendor_name": "FARMACIA SILVEIRA ALGARVE",
+      "invoice_number": "F U203/8801",
+      "invoice_date": "2019-03-18",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 123.06,
+      "tax": 0.0,
+      "total_amount": 123.06,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Trix Mala Kit Prim Socorros",
+          "amount": 123.06
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_183805": {
+      "vendor_name": "Brisa - Concess\u00e3o Rodovi\u00e1ria, S.A.",
+      "invoice_number": "FS 02111071901/0019868",
+      "invoice_date": "2019-03-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.95,
+      "tax": 0.0,
+      "total_amount": 20.95,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Entrada: 0222 - Paderne",
+          "amount": 20.95
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_183923": {
+      "vendor_name": "Pingo Doce - Distribui\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "PT001730",
+      "invoice_date": "2019-03-09",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 3.88,
+      "tax": 0.0,
+      "total_amount": 3.88,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "D 13% SANDES DE PRES/ QJ, F",
+          "amount": 1.99
+        },
+        {
+          "description": "D 13% COXINHA DE FRANGO",
+          "amount": 0.69
+        },
+        {
+          "description": "E 23% B! LARANJA 330 ML",
+          "amount": 1.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_184527": {
+      "vendor_name": "Pingo Doce - Distri\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "PT001730 V. Social: 33.808.115 EUR",
+      "invoice_date": "2019-03-07",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 30.82,
+      "tax": 1.78,
+      "total_amount": 29.04,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1.232 FRANGO ASSADO",
+          "amount": 2.39
+        },
+        {
+          "description": "1.232 BAGUETTE FRANCESA",
+          "amount": 0.39
+        },
+        {
+          "description": "1.232 LARANJA ALGARVE 16P",
+          "amount": 1.99
+        },
+        {
+          "description": "1.232 LIO LIO MIMOSA L6P4",
+          "amount": 1.99
+        },
+        {
+          "description": "1.232 LIO LIO MIMOSA L6P4",
+          "amount": 1.99
+        },
+        {
+          "description": "1.232 ICED TEA P.D.LTM 2L",
+          "amount": 0.89
+        },
+        {
+          "description": "1.232 CERGAL 1.1L",
+          "amount": 0.89
+        },
+        {
+          "description": "1.232 S\u00c3O PLAST RECIL PD",
+          "amount": 0.3
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210323_194951": {
+      "vendor_name": "AKI Portim\u00e3o",
+      "invoice_number": "FT 05390111/0126862",
+      "invoice_date": "2019-02-03",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.97,
+      "tax": 2.24,
+      "total_amount": 11.97,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "2 REDUTORES E27/E14 PLAST",
+          "amount": 1.99
+        },
+        {
+          "description": "BASE C MESA QUAD 40W E14 P",
+          "amount": 9.98
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210324_200238": {
+      "vendor_name": "ROGERIO PAIS, LDA",
+      "invoice_number": "FS 1A1901/1950",
+      "invoice_date": "2019-03-07",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 9.51,
+      "tax": 2.19,
+      "total_amount": 11.7,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 Fecho culatra p\\ cadead 23%",
+          "amount": 4.8
+        },
+        {
+          "description": "1 Suporte quadro EL 994 23%",
+          "amount": 1.2
+        },
+        {
+          "description": "1 SUMO - tomada int. c\\te 23%",
+          "amount": 3.35
+        },
+        {
+          "description": "1 SUMO - espeelho simples 23%",
+          "amount": 0.55
+        },
+        {
+          "description": "1 Ficha macro c\\terra sai 23%",
+          "amount": 1.8
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210326_113812": {
+      "vendor_name": "Ferragens G Lemos, Lda",
+      "invoice_number": "FT POS19V12/1903880",
+      "invoice_date": "2019-02-26",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 9.51,
+      "tax": 0.0,
+      "total_amount": 9.51,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BROCA DEWALT",
+          "amount": 9.51
+        },
+        {
+          "description": "SDS DT9532 31",
+          "amount": 9.51
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_005103": {
+      "vendor_name": "Pingo Doce Distribui\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "1001730",
+      "invoice_date": "2019-02-10",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.09,
+      "tax": -1.25,
+      "total_amount": 3.84,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "D 13% V. A. SOSSEGO TTO",
+          "amount": 4.99
+        },
+        {
+          "description": "Poupan\u00e7a Imediata",
+          "amount": -1.25
+        },
+        {
+          "description": "DETERG. E PROD. LIMPEZA E 23% SALO PL\u00c1ST RECICL. PD",
+          "amount": 0.1
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_135731": {
+      "vendor_name": "BP DOMINGOS SEQUETRA",
+      "invoice_number": "483",
+      "invoice_date": "2019-02-24",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.0,
+      "tax": 0.0,
+      "total_amount": 10.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "ULTIMATE DIESEL BOMBA",
+          "amount": 10.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_141337": {
+      "vendor_name": "Jumbo",
+      "invoice_number": "50179341",
+      "invoice_date": null,
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 19.9,
+      "tax": 0.0,
+      "total_amount": 19.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 kg de tomate",
+          "amount": 19.9
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_142429": {
+      "vendor_name": "WORTEN",
+      "invoice_number": "FS ARX003.000250",
+      "invoice_date": "2019-02-19",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 29.39,
+      "tax": 0.0,
+      "total_amount": 29.39,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Pequenos Dom\u00e9sticos",
+          "amount": 29.39
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_142929": {
+      "vendor_name": "ZHANG HUANZHEN",
+      "invoice_number": "FAC 202/00016684",
+      "invoice_date": "2019-02-01",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 9.95,
+      "tax": 0.0,
+      "total_amount": 9.95,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Artigo de vidro",
+          "amount": 5.95
+        },
+        {
+          "description": "Ferramentas",
+          "amount": 4.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_143029": {
+      "vendor_name": "ZHANG HUANZHEN",
+      "invoice_number": "FAC 202/00016717",
+      "invoice_date": "2019-02-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 3.4,
+      "tax": 0.0,
+      "total_amount": 3.4,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "0% Ambientador",
+          "amount": 3.4
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_194558": {
+      "vendor_name": "FRANCISCO METRASS",
+      "invoice_number": "PT001730",
+      "invoice_date": "2019-04-14",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.18,
+      "tax": 0.97,
+      "total_amount": 5.18,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "E 23% CAPS. CAF\u00c9 ROSSIO NI",
+          "amount": 5.18
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_194905": {
+      "vendor_name": "Pingo Doce - Distribui\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "PT001730",
+      "invoice_date": "2019-05-26",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 7.3,
+      "tax": 0.96,
+      "total_amount": 6.34,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "E 23% BOL WAF PD BAUN 250G",
+          "amount": 0.85
+        },
+        {
+          "description": "E 23% BARR NUTMIX PD 150G",
+          "amount": 1.99
+        },
+        {
+          "description": "C 6% ARROZ PD AG. EUROPAIK",
+          "amount": 0.79
+        },
+        {
+          "description": "C 6% MORANGO EMB 500G",
+          "amount": 1.95
+        },
+        {
+          "description": "C 6% LIM\u00c3O C 1/4",
+          "amount": 1.21
+        },
+        {
+          "description": "C 6% L UHT M/G PDOCE 1L",
+          "amount": 0.51
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_195539": {
+      "vendor_name": "REPSOL",
+      "invoice_number": "E1505",
+      "invoice_date": "2023-07-23",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 8.6,
+      "tax": 12.64,
+      "total_amount": 76.19,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "TAB.ROTHSWIT",
+          "amount": 4.33
+        },
+        {
+          "description": "TAB.ROTHSWIT",
+          "amount": 4.33
+        },
+        {
+          "description": "GASOLEO",
+          "amount": 70.26
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_200430": {
+      "vendor_name": "GALP",
+      "invoice_number": "11272",
+      "invoice_date": "2019-05-16",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.0,
+      "tax": 1.87,
+      "total_amount": 10.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOLEO SIMPLES",
+          "amount": 10.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_202721": {
+      "vendor_name": "Carvalho, Batista, Lda",
+      "invoice_number": "3735 - 17",
+      "invoice_date": "2019-05-29",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 98.38,
+      "tax": 22.63,
+      "total_amount": 121.01,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Fechadura in.20.705. 6 23%",
+          "amount": 4.6
+        },
+        {
+          "description": "Ferroho 57x60 n/n Zin 23%",
+          "amount": 17.0
+        },
+        {
+          "description": "Cilindro Normal 30x30= 23%",
+          "amount": 10.5
+        },
+        {
+          "description": "Cadeado Sady 25mm 23%",
+          "amount": 58.08
+        },
+        {
+          "description": "Fecho Tic-Tac P Moveis 23%",
+          "amount": 1.5
+        },
+        {
+          "description": "Ficha Macho 10 A Branc 23%",
+          "amount": 1.25
+        },
+        {
+          "description": "Broca a\u00e7o rapido HSS 2 23%",
+          "amount": 1.95
+        },
+        {
+          "description": "Rebitas Pop Alun.(cego 23%",
+          "amount": 3.5
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_203001": {
+      "vendor_name": "JMTD-FERRAGENS DO COMBRO LDA",
+      "invoice_number": "A/30993",
+      "invoice_date": "2019-05-07",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.0,
+      "tax": 0.0,
+      "total_amount": 10.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Broca Diamante",
+          "amount": 10.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_224937": {
+      "vendor_name": "GL\u00d3RIA NUNES PEREIRA, LDA.",
+      "invoice_number": "004/0007113",
+      "invoice_date": "2019-05-09",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.71,
+      "tax": 2.69,
+      "total_amount": 14.4,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "LAMP LED G9 TRANSP.2W 3000K",
+          "amount": 11.71
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_235141": {
+      "vendor_name": "IKEA Portugal. M\u00f3veis e Decora\u00e7\u00e3o",
+      "invoice_number": "FAC 33 0000201900357289",
+      "invoice_date": "2019-09-02",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 155.0,
+      "tax": 0.0,
+      "total_amount": 155.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BILLSBR0 puxad 120 mm cor de a\u00e7o",
+          "amount": 20.0
+        },
+        {
+          "description": "LYSEKIL pl pd 119.6x55 dupla fac",
+          "amount": 90.0
+        },
+        {
+          "description": "LYSEKIL clh pd 120 alum\u00ednio",
+          "amount": 45.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210428_235625": {
+      "vendor_name": "BP PADRE CRUZ",
+      "invoice_number": "8552",
+      "invoice_date": "2019-08-18",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 35.35,
+      "tax": 6.61,
+      "total_amount": 35.35,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOL\u00c9O BOMBA NR: 10",
+          "amount": 25.0
+        },
+        {
+          "description": "IVA 4 23,00",
+          "amount": 6.61
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_192628": {
+      "vendor_name": "BRAGAPARCULS, S.A.",
+      "invoice_number": "K2190105707",
+      "invoice_date": "2019-09-24",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 2.9,
+      "tax": 0.0,
+      "total_amount": 2.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "HORA DE ENTRADA: 24.09.19 16:32",
+          "amount": null
+        },
+        {
+          "description": "HORA DE SAIDA: 24.09.19 17:42",
+          "amount": null
+        },
+        {
+          "description": "TEMPO PARQ.HOR:MIN 0:01:10",
+          "amount": null
+        },
+        {
+          "description": "QUANTIA: EUR 2.90",
+          "amount": 2.9
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_194249": {
+      "vendor_name": "CASA TRAVANCA CAPUCHO",
+      "invoice_number": "19FT 001/4193",
+      "invoice_date": "2019-09-27",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 12.8,
+      "tax": 0.0,
+      "total_amount": 12.8,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BUSCA POLOS",
+          "amount": 3.5
+        },
+        {
+          "description": "TUBO",
+          "amount": 0.8
+        },
+        {
+          "description": "FIO ELECTRICO",
+          "amount": 8.5
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_194705": {
+      "vendor_name": "Ferragens & Lemos, Lda",
+      "invoice_number": "510776914",
+      "invoice_date": "2019-10-01",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.7,
+      "tax": 0.0,
+      "total_amount": 11.7,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHAVE TUBULAR",
+          "amount": 3.1
+        },
+        {
+          "description": "CHAVE TUBULAR",
+          "amount": 3.0
+        },
+        {
+          "description": "CHAVE TUBULAR",
+          "amount": 2.9
+        },
+        {
+          "description": "CHAVE TUBULAR",
+          "amount": 2.7
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_200028": {
+      "vendor_name": "BP DOMINGOS SEQUEIRA PETROCONCEI\u00c7\u00d5ES COMBUST\u00cdVEIS, LDA.",
+      "invoice_number": "P552 Ref:6209 Qr:01111 Ante:01",
+      "invoice_date": "2019-11-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 39.57,
+      "tax": 11.7,
+      "total_amount": 51.27,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "SCM CHUMBO 95 BOMBA NR: 2 39 57 008 4 25,14 LIT",
+          "amount": 25.14
+        },
+        {
+          "description": "REB FOUPA+",
+          "amount": 6.0
+        },
+        {
+          "description": "Multibanco",
+          "amount": 33.57
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_200454": {
+      "vendor_name": "Pingo Doc\u00e9 Distribui\u00e7\u00e3o Alimentar, S.A",
+      "invoice_number": "PDC01730",
+      "invoice_date": "2019-07-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.26,
+      "tax": 2.65,
+      "total_amount": 13.91,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "5% MEL\u00c3O BRANCO",
+          "amount": 5.26
+        },
+        {
+          "description": "5% LIM\u00c3O SUL 3/4",
+          "amount": 0.18
+        },
+        {
+          "description": "5% BANANA DA MADEIRA",
+          "amount": 1.3
+        },
+        {
+          "description": "5% BANANA DA MADEIRA",
+          "amount": 1.23
+        },
+        {
+          "description": "DETERGENTE E PRODUTO DE LIMPEZA",
+          "amount": 3.19
+        },
+        {
+          "description": "E 23% SACO PL\u00c1STICO RECYCLADO",
+          "amount": 0.1
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "corrections": [
+        "total_from_subtotal_tax"
+      ]
+    },
+    "ptreal-company-20210429_200637": {
+      "vendor_name": "TOMAS RIBEIRO",
+      "invoice_number": "213136180",
+      "invoice_date": "2019-07-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.26,
+      "tax": 2.65,
+      "total_amount": 8.61,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "6% MEL\u00c3O BRANCO",
+          "amount": 5.26
+        },
+        {
+          "description": "6% LIM\u00c3O SUL 3/4",
+          "amount": 0.18
+        },
+        {
+          "description": "6% BANANA DA MADEIRA",
+          "amount": 1.23
+        },
+        {
+          "description": "6% BANANA DA MADEIRA",
+          "amount": 1.3
+        },
+        {
+          "description": "DETERG. E PROD. LIMPEZA E 23% DET LIMPA SUP POP E 23% SACO PL\u00c1ST RECICL PD",
+          "amount": 3.19
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_201903": {
+      "vendor_name": "TOMAS RIBEIRO",
+      "invoice_number": "00385734",
+      "invoice_date": "2019-08-20",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 15.01,
+      "tax": 2.81,
+      "total_amount": 15.01,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "MERCEARIA + PET FOOD",
+          "amount": 0.95
+        },
+        {
+          "description": "E 23% TRIDENT MAX FRAM, 23G",
+          "amount": 0.95
+        },
+        {
+          "description": "CHARGUTARIA",
+          "amount": 13.96
+        },
+        {
+          "description": "E 23% PRES FAT DAMATTA 150",
+          "amount": 13.96
+        },
+        {
+          "description": "DETERG. E PROD. LIMPEZA",
+          "amount": 0.1
+        },
+        {
+          "description": "E 23% SACO PLAST RECICL PD",
+          "amount": 0.1
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_203900": {
+      "vendor_name": "TOMAS RIBEIRO",
+      "invoice_number": "PT001730",
+      "invoice_date": "2019-08-07",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.58,
+      "tax": 14.42,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "MERCEARIA + PET FOOD",
+          "amount": 5.58
+        },
+        {
+          "description": "E 23% ACUCAR SIDUL 125 SAQ",
+          "amount": 1.59
+        },
+        {
+          "description": "DETERG. E PROD. LIMPEZA",
+          "amount": 3.89
+        },
+        {
+          "description": "E 23% DET LOI\u00c7A CONC CIF M",
+          "amount": 0.1
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_205932": {
+      "vendor_name": "H3 - Tivoli Forum",
+      "invoice_number": "H3 Portugal, S.A.",
+      "invoice_date": "2019-10-28",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 7.5,
+      "tax": 0.0,
+      "total_amount": 7.5,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 H3 Prato Grelhado",
+          "amount": 0.0
+        },
+        {
+          "description": "1 Medio Passado",
+          "amount": 0.0
+        },
+        {
+          "description": "1 Arroz Thai",
+          "amount": 0.93
+        },
+        {
+          "description": "1 Linha\u00e7a H3",
+          "amount": 1.17
+        },
+        {
+          "description": "1 H3 Grelhado",
+          "amount": 5.4
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_220717": {
+      "vendor_name": "Art&Dedal-P.Serv.Costura,Lda.",
+      "invoice_number": "S 10112019A/04116",
+      "invoice_date": "2019-11-06",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 7.5,
+      "tax": 1.4,
+      "total_amount": 8.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "DIVERSOS ARTIGOS",
+          "amount": 2.5
+        },
+        {
+          "description": "ARRANJOS DIVERSOS",
+          "amount": 5.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_221203": {
+      "vendor_name": "FLIREHONE",
+      "invoice_number": "C 7/13162127",
+      "invoice_date": "2019-11-13",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 2.6,
+      "tax": 0.97,
+      "total_amount": 5.2,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHAVE PLANA CB6 / COR-1D",
+          "amount": 2.6
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210429_222030": {
+      "vendor_name": "SULAMAN MINIMERCADO",
+      "invoice_number": "A/35454",
+      "invoice_date": "2019-11-25",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 3.99,
+      "tax": 0.01,
+      "total_amount": 4.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Artigos Limpeza",
+          "amount": 3.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_170528": {
+      "vendor_name": "A POUSADINHA Pelicano Guloso - Gelatarias, Lda",
+      "invoice_number": "777",
+      "invoice_date": "2019-10-05",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 3.88,
+      "tax": 0.5,
+      "total_amount": 4.38,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "PASTEL DE NATA",
+          "amount": 3.88
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_171554": {
+      "vendor_name": "MCH Colombo",
+      "invoice_number": "PT502011475",
+      "invoice_date": "2019-09-27",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.1,
+      "tax": 1.89,
+      "total_amount": 10.1,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Casa-Cozinha/Lavand;",
+          "amount": 0.1
+        },
+        {
+          "description": "Casa-Mesa/Mobili\u00e1rio;",
+          "amount": 6.0
+        },
+        {
+          "description": "CJ6 Copos Kasa 350ml Basic",
+          "amount": 4.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_172257": {
+      "vendor_name": "FERREIRA BORGES",
+      "invoice_number": "PT001730",
+      "invoice_date": "2019-10-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 5.58,
+      "tax": 0.0,
+      "total_amount": 5.58,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "DETERG. E PROD. LIMPEZA E 23% INSECT L\u00cdQ VAPORIZAD",
+          "amount": 5.58
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_175142": {
+      "vendor_name": "P. A. da Gra\u00e7a",
+      "invoice_number": "50031/49313",
+      "invoice_date": "2019-09-30",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 8.549,
+      "tax": 1.451,
+      "total_amount": 10.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Gasolina 95 s/c",
+          "amount": 6.97
+        },
+        {
+          "description": "IVA 23,00% PVP",
+          "amount": 1.579
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_191110": {
+      "vendor_name": "Matriculada na C.R.C. d",
+      "invoice_number": "E1 1700/000370",
+      "invoice_date": "2017-11-18",
+      "due_date": "2017-11-18",
+      "currency": "EUR",
+      "subtotal": 4.0,
+      "tax": 0.0,
+      "total_amount": 4.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHUVEIRO",
+          "amount": 4.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_191413": {
+      "vendor_name": "FEELSLIKEHOME. LDA",
+      "invoice_number": "23 223",
+      "invoice_date": null,
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 12.3,
+      "tax": 0.0,
+      "total_amount": 12.3,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "SERVI?OS PRESTADOS",
+          "amount": 12.3
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_192511": {
+      "vendor_name": "FLIKEHOME LDA",
+      "invoice_number": "FS 2800A/071758",
+      "invoice_date": "2017-11-16",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 19.99,
+      "tax": 0.01,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "SECADOR BABYLISS D322E",
+          "amount": 19.99
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "corrections": [
+        "tax_from_total_subtotal"
+      ]
+    },
+    "ptreal-company-20210507_202531": {
+      "vendor_name": "WORTEN LOULE",
+      "invoice_number": "FI 00501/022783",
+      "invoice_date": "2017-10-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 29.99,
+      "tax": 5.61,
+      "total_amount": 29.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "6935364071295 IP-LINK RE200",
+          "amount": 29.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_203411": {
+      "vendor_name": "FLIKEHOME LDA",
+      "invoice_number": "V/Nc 510776914 N.Cli.PT510776914",
+      "invoice_date": "2017-11-27",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 23.61,
+      "tax": 0.0,
+      "total_amount": 23.61,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CARTOLINA IRIS A2(WHITE)() - 200040180",
+          "amount": 2.7
+        },
+        {
+          "description": "CARTOLINA IRIS A4(WHITE)() 200040152",
+          "amount": 0.37
+        },
+        {
+          "description": "Fotocopias/Impressoes Cores A4",
+          "amount": 26.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_203737": {
+      "vendor_name": "TIGER PORTUGAL, SA.",
+      "invoice_number": "FR 17123/61",
+      "invoice_date": "2017-11-27",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 6.0,
+      "tax": 1.12,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        },
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        },
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        },
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        },
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        },
+        {
+          "description": "FRAME PHOTO PLA",
+          "amount": 1.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_213457": {
+      "vendor_name": "GRUDISUL,S.A.",
+      "invoice_number": "ED885",
+      "invoice_date": "2017-11-01",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.0,
+      "tax": 0.0,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOLINA95",
+          "amount": 20.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210507_214240": {
+      "vendor_name": "Worten",
+      "invoice_number": "503630330",
+      "invoice_date": "2017-12-02",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 544.96,
+      "tax": 101.9,
+      "total_amount": 544.96,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Eletrodomesticos:",
+          "amount": 34.99
+        },
+        {
+          "description": "PLACAS FLAMA",
+          "amount": 34.99
+        },
+        {
+          "description": "DESTRE 1899",
+          "amount": 44.99
+        },
+        {
+          "description": "FERRO VAPOR FLAMA",
+          "amount": 24.99
+        },
+        {
+          "description": "6006084877666 TV LED LG 49",
+          "amount": 439.39
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_144523": {
+      "vendor_name": "Pingo Doce Distribui\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "PT001730",
+      "invoice_date": "19 Dezembro",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 1.41,
+      "tax": 18.59,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "DETERG. E PROD. LIMPIZA E 23% INS CAP ULTRA PRO500",
+          "amount": 1.41
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_151222": {
+      "vendor_name": "SUPERMERCADO ROCHA S.A.",
+      "invoice_number": "FT 20182003/422",
+      "invoice_date": "2018-10-10",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.4,
+      "tax": 0.0,
+      "total_amount": 10.4,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Produto sem Gluten",
+          "amount": 10.4
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_172911": {
+      "vendor_name": "Worten",
+      "invoice_number": "F1 A00003/004369",
+      "invoice_date": "2018-11-24",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 99.98,
+      "tax": 0.0,
+      "total_amount": 99.98,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Fequemos Dom\u00e9sticos:",
+          "amount": 99.98
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_173053": {
+      "vendor_name": "WORTEN - Equipamentos para o Carro SA",
+      "invoice_number": "FS ARX0027024983",
+      "invoice_date": "2018-11-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 39.99,
+      "tax": 0.0,
+      "total_amount": 39.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Pequenos Dom\u00e9sticos:",
+          "amount": 39.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_173905": {
+      "vendor_name": "WORTEN",
+      "invoice_number": "FT HRX003/009275",
+      "invoice_date": "2018-11-01",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 49.99,
+      "tax": 0.0,
+      "total_amount": 49.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Pequenos Dom\u00e9sticos:",
+          "amount": 49.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_174914": {
+      "vendor_name": "Concess\u00f5es R\u00e1pidas Amoreiras, Lda",
+      "invoice_number": "C 6/16181926",
+      "invoice_date": "2018-11-16",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 17.3,
+      "tax": 17.3,
+      "total_amount": 34.6,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHAVE PONTOS MARC",
+          "amount": 17.3
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_175842": {
+      "vendor_name": "ROGERIO PAIS, LDA",
+      "invoice_number": "FS 1A1801/5155",
+      "invoice_date": "2018-06-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.9,
+      "tax": 2.04,
+      "total_amount": 10.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 Asa inox ALFA 2071.200m 23%",
+          "amount": 10.0
+        },
+        {
+          "description": "2 Tampa caixa aparelhagem 23%",
+          "amount": 0.6
+        },
+        {
+          "description": "2 Tampa caixa aplique 23%",
+          "amount": 0.3
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_181759": {
+      "vendor_name": "Recolha Automoveis da Lis, Lda.",
+      "invoice_number": "001/1805081",
+      "invoice_date": "2018-06-22",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 50.0,
+      "tax": 9.35,
+      "total_amount": 50.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "93-0E-99",
+          "amount": 0.0
+        },
+        {
+          "description": "GASOLEO",
+          "amount": 50.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_181940": {
+      "vendor_name": "Conserveiros R\u00e1pidos Amoreiras, Lda",
+      "invoice_number": "C 5/26171895",
+      "invoice_date": "2018-06-26",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 11.54,
+      "tax": 2.66,
+      "total_amount": 14.2,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHAVE PALHETAO CSLC / CI-3G ou CI-13G / 560",
+          "amount": 14.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_202014": {
+      "vendor_name": "Folha Automoveis da Lis, Lda.",
+      "invoice_number": "FATURA NO:PO 001/1806719",
+      "invoice_date": "2018-08-13",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.01,
+      "tax": 0.0,
+      "total_amount": 10.01,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOLINA SP 95",
+          "amount": 10.01
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_202410": {
+      "vendor_name": "taminuto AMOREIRAS",
+      "invoice_number": "C 2/19155662",
+      "invoice_date": "2018-08-19",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 37.4,
+      "tax": 8.6,
+      "total_amount": 46.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "CHA-2 2 ENT SOF1 / SOF-2",
+          "amount": 8.8
+        },
+        {
+          "description": "CHAVE PALHETAO RLN",
+          "amount": 14.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_203100": {
+      "vendor_name": "RIBAMAR (Campo de Ourique)",
+      "invoice_number": "11272",
+      "invoice_date": "2018-08-12",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 22.41,
+      "tax": 4.9,
+      "total_amount": 27.31,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Bomba 02",
+          "amount": 5.72
+        },
+        {
+          "description": "GASOLINA SIMPLES 95",
+          "amount": 16.69
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_204423": {
+      "vendor_name": "PETROFAST II, LDA",
+      "invoice_number": "11899",
+      "invoice_date": "2018-07-23",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 25.01,
+      "tax": 4.68,
+      "total_amount": 25.01,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "GASOLED SIMPLES",
+          "amount": 17.69
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_204509": {
+      "vendor_name": "INTERMARCH\u00c9 BUDENS SuperBudens Supermercados, Lda Budens - Vila do Bispo",
+      "invoice_number": "NIPC . 504537512",
+      "invoice_date": "2018-07-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 85.0,
+      "tax": 15.89,
+      "total_amount": 85.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Bomba:2 Mangueira:4",
+          "amount": 64.49
+        },
+        {
+          "description": "GASOLEO SIMPLES",
+          "amount": 1.318
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_204602": {
+      "vendor_name": "galp",
+      "invoice_number": "16897",
+      "invoice_date": "2018-07-22",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 15.0,
+      "tax": 2.8,
+      "total_amount": 15.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Bomba 01",
+          "amount": 15.0
+        },
+        {
+          "description": "GASOLEO SIMPLES",
+          "amount": 15.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_210550": {
+      "vendor_name": "VITAL COSTA BRAZ",
+      "invoice_number": "FS 1A1801/2820",
+      "invoice_date": "2018-04-02",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.75,
+      "tax": 2.01,
+      "total_amount": 10.75,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 CHAVES PONTOS NORMAL",
+          "amount": 9.0
+        },
+        {
+          "description": "1 CHAVES YALE",
+          "amount": 1.75
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_210831": {
+      "vendor_name": "UNIPESOAL, Lda",
+      "invoice_number": "010.052",
+      "invoice_date": "2018-04-10",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 28.5,
+      "tax": 0.0,
+      "total_amount": 28.5,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1.00 188100 GAL.PeRUBIS",
+          "amount": 28.5
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-company-20210508_211412": {
+      "vendor_name": "AKI Mafra",
+      "invoice_number": "FT 05540111/0182735",
+      "invoice_date": "2016-04-25",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 18.98,
+      "tax": 1.02,
+      "total_amount": 20.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "TINTA INT IMPACT MATE BR 4",
+          "amount": 6.99
+        },
+        {
+          "description": "BET PAS REGULARIZAR AXTON",
+          "amount": 11.99
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "corrections": [
+        "tax_from_total_subtotal"
+      ]
+    },
+    "ptreal-personal-20210213_135622": {
+      "vendor_name": "Maria da Gl\u00f3ria Cabeleireiros Lda.",
+      "invoice_number": "FS A/42402",
+      "invoice_date": "2020-11-04",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 12.2,
+      "tax": 0.0,
+      "total_amount": 12.2,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BRUSHING MEDIO",
+          "amount": 10.0
+        },
+        {
+          "description": "LAVAGEM",
+          "amount": 2.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210213_140121": {
+      "vendor_name": "Maria da Gl\u00f3ria Cabeleireiros Lda.",
+      "invoice_number": "FS A/42559",
+      "invoice_date": "2020-11-19",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 61.2,
+      "tax": 0.0,
+      "total_amount": 61.2,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BRUSHING MEDIO",
+          "amount": 10.0
+        },
+        {
+          "description": "CORTE",
+          "amount": 14.0
+        },
+        {
+          "description": "COLORA\u00c7\u00c3O - cabelo m\u00e9dio",
+          "amount": 33.0
+        },
+        {
+          "description": "CHAMPOO KERASTASE",
+          "amount": 4.2
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_162040": {
+      "vendor_name": "RESTAURANTE MANUEL JU",
+      "invoice_number": "FTS/75363",
+      "invoice_date": "2021-02-14",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 46.0,
+      "tax": 0.0,
+      "total_amount": 46.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "1 BROA UNIDADE",
+          "amount": 1.0
+        },
+        {
+          "description": "1 LAMPREIA INTEIRA 1/2",
+          "amount": 40.0
+        },
+        {
+          "description": "2 LEITE CREME",
+          "amount": 5.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_163617": {
+      "vendor_name": "Farmacia Gaspar",
+      "invoice_number": "F U009/27171",
+      "invoice_date": "2020-12-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 8.8,
+      "tax": 0.5,
+      "total_amount": 8.8,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Reumon Ge1, 50 mg/g-60 g x 1 gel bisnaga",
+          "amount": 8.8
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_163914": {
+      "vendor_name": "EL CORTE INGLES - GRANDES ARMAZENS, S. A.",
+      "invoice_number": "015520001A/016428",
+      "invoice_date": "2020-11-17",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 20.31,
+      "tax": 0.0,
+      "total_amount": 20.31,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BATATA CHEF G",
+          "amount": 2.79
+        },
+        {
+          "description": "SACOS T-SHIRT 55MICR",
+          "amount": 0.15
+        },
+        {
+          "description": "FRUTARIA",
+          "amount": 2.84
+        },
+        {
+          "description": "BOLO REI",
+          "amount": 6.79
+        },
+        {
+          "description": "BAGUETE NUTRIVA",
+          "amount": 0.49
+        },
+        {
+          "description": "CEREAIS ESTR.",
+          "amount": 3.79
+        },
+        {
+          "description": "MINI TOSTAS",
+          "amount": 1.44
+        },
+        {
+          "description": "BATATA FRITA",
+          "amount": 2.02
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_164339": {
+      "vendor_name": "Vells Coimbra Forum PHARMACONTINENTE S.A - S.A",
+      "invoice_number": "PT500037514",
+      "invoice_date": "2020-02-08",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 2.83,
+      "tax": 0.0,
+      "total_amount": 2.83,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Saude e Higiene: URINOL PLASTICO C/TANPA BIOORT",
+          "amount": 3.15
+        },
+        {
+          "description": "DECONTO DIRETO",
+          "amount": 0.32
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_164422": {
+      "vendor_name": "LEROY MERLIN - COIMBRA",
+      "invoice_number": "FS 202000907/041467",
+      "invoice_date": "2020-11-03",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 30.81,
+      "tax": 0.0,
+      "total_amount": 30.81,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "PRATO PLAST D/18CM TERRACOTA",
+          "amount": 0.69
+        },
+        {
+          "description": "BLOCO 3 TOM 2P+T C/INT 3M 16A BR GARZA",
+          "amount": 10.58
+        },
+        {
+          "description": "BLOCO 3 TOM 2P+T INT CBR 1.5M 16A BR",
+          "amount": 7.98
+        },
+        {
+          "description": "SORTIDO FELTRUS ADES 175 PCS",
+          "amount": 6.58
+        },
+        {
+          "description": "10 LUVAS DE LATEX TAM 7",
+          "amount": 4.98
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_164605": {
+      "vendor_name": "ZARA HOME (PORTUGAL)",
+      "invoice_number": "FS 001715012020/014091",
+      "invoice_date": "2020-11-03",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 14.63,
+      "tax": 3.36,
+      "total_amount": 17.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "TSH 23,00",
+          "amount": 17.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_164810": {
+      "vendor_name": "ZARA HOME (PORTUGAL)",
+      "invoice_number": "FS 001715012020/014092",
+      "invoice_date": "2020-11-03",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 81.29,
+      "tax": 18.7,
+      "total_amount": 99.99,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "TAPETE",
+          "amount": 99.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210215_165018": {
+      "vendor_name": "ZARA HOME (PORTUGAL)",
+      "invoice_number": "FS 001715012020/015536",
+      "invoice_date": "2020-11-25",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 10.53,
+      "tax": 2.42,
+      "total_amount": 12.95,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        },
+        {
+          "description": "TSH 23,00",
+          "amount": 2.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210217_033819": {
+      "vendor_name": "Nova Gama Gourmet SA",
+      "invoice_number": "FS 805/199165",
+      "invoice_date": "2021-01-14",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 17.36,
+      "tax": 0.0,
+      "total_amount": 17.36,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Caf\u00e9",
+          "amount": 0.7
+        },
+        {
+          "description": "Bolo Rei",
+          "amount": 16.66
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210316_213356": {
+      "vendor_name": "DAILY MERCEARIA",
+      "invoice_number": "1A2101/3509",
+      "invoice_date": "2021-02-27",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 36.22,
+      "tax": 4.29,
+      "total_amount": 36.22,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Cereais Clusters Nestle",
+          "amount": 3.67
+        },
+        {
+          "description": "Lata COMPAL Gr\u00e3o 410g",
+          "amount": 1.1
+        },
+        {
+          "description": "Pure de Batata MAGGI em Flocos 250g",
+          "amount": 2.71
+        },
+        {
+          "description": "Ovos Ovogal Cat.A-ClasseL cx-6un",
+          "amount": 4.0
+        },
+        {
+          "description": "Parola un",
+          "amount": 0.84
+        },
+        {
+          "description": "Banana Madeira",
+          "amount": 2.38
+        },
+        {
+          "description": "Vinho Tinto JP Azeitao 2018 - 750ml",
+          "amount": 18.83
+        },
+        {
+          "description": "Vinho Branco JP Moscatel 2018 750ml",
+          "amount": 2.69
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210316_214048": {
+      "vendor_name": "CL\u00cdNICA M\u00c9DICO-DENT\u00c1RIA FRANCISCO DELILLE, LDA.",
+      "invoice_number": "3030-177",
+      "invoice_date": "2020-07-10",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 671.0,
+      "tax": 0.0,
+      "total_amount": 671.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "PRO.R.004E Pr\u00f3tese remov\u00edvel esquel\u00e9tica cromo-cobalto com 4 dentes",
+          "amount": 322.0
+        },
+        {
+          "description": "PRO.R.012A Pr\u00f3tese remov\u00edvel acr\u00edlica com 12 dentes",
+          "amount": 349.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210508_235916": {
+      "vendor_name": "Ana & Fernando Freixo, Lda.",
+      "invoice_number": "N\u00b01 A/978",
+      "invoice_date": "2021-04-15",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 18.92,
+      "tax": 1.72,
+      "total_amount": 18.92,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Anan\u00e1s dos A\u00e7ores DOP / Kg",
+          "amount": 13.93
+        },
+        {
+          "description": "Biscoitos Caseiros - Megasil 500g",
+          "amount": 4.99
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_000204": {
+      "vendor_name": "Moinho Velho",
+      "invoice_number": "92 A/2019358876",
+      "invoice_date": "2020-12-24",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 43200.0,
+      "tax": 808.0,
+      "total_amount": 43200.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Bolo Rei fr. secos",
+          "amount": 27300.0
+        },
+        {
+          "description": "Pastelaria",
+          "amount": 15900.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_001021": {
+      "vendor_name": "Marques e Mascarenhas, Unip. Lda",
+      "invoice_number": "FS SI/19464",
+      "invoice_date": "2021-04-28",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 15.9,
+      "tax": 0.0,
+      "total_amount": 15.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "LENCO",
+          "amount": 15.9
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_001036": {
+      "vendor_name": "Nova Gama Gourmet SA",
+      "invoice_number": "FS 805/233419",
+      "invoice_date": "2021-04-12",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 23.86,
+      "tax": 0.0,
+      "total_amount": 23.86,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Caf\u00e9",
+          "amount": 0.7
+        },
+        {
+          "description": "Caseiro Pequero",
+          "amount": 0.9
+        },
+        {
+          "description": "Padaria",
+          "amount": 21.06
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_001704": {
+      "vendor_name": "TIGER PORTUGAL, SA.",
+      "invoice_number": "21137/5959",
+      "invoice_date": "2021-05-06",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 3.0,
+      "tax": 0.0,
+      "total_amount": 3.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "BAG FOLDABEL BLACK W",
+          "amount": 3.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_002109": {
+      "vendor_name": "Pingo Doce - Distribui\u00e7\u00e3o Alimentar, S.A.",
+      "invoice_number": "PT001730",
+      "invoice_date": "2021-04-10",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 18.43,
+      "tax": 1.0,
+      "total_amount": 17.43,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "E 232 F F EXI CDT+ FF 110G",
+          "amount": 2.49
+        },
+        {
+          "description": "C 62 IDG LIQ MIMOSA L6P4",
+          "amount": 1.99
+        },
+        {
+          "description": "C 62 QJ CINCO PONTES UNI",
+          "amount": 3.99
+        },
+        {
+          "description": "C 6% TOALH BEBE FO 4X72UN",
+          "amount": 9.96
+        }
+      ],
+      "flagged": false,
+      "references": []
+    },
+    "ptreal-personal-20210509_002620": {
+      "vendor_name": "Papelaria Marciano, Lda.",
+      "invoice_number": "FSS 321/2534",
+      "invoice_date": "2021-03-19",
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": 1890.0,
+      "tax": 355.0,
+      "total_amount": 1890.0,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Dossier A4 PP Transl\u00facido 17mm Trans",
+          "amount": 2600.0
+        },
+        {
+          "description": "Dossier A4 PP Transl\u00facido 17mm Azul",
+          "amount": 2600.0
+        },
+        {
+          "description": "Dossier A4 PP Transl\u00facido 17mm Laran",
+          "amount": 2600.0
+        },
+        {
+          "description": "Dossier A4 PP Transl\u00facido 17mm Verde",
+          "amount": 2600.0
+        },
+        {
+          "description": "Pasta Dossier Ambar Cor Lisa Basic V",
+          "amount": 1650.0
+        },
+        {
+          "description": "Pasta Dossier Ambar Cor Lisa Basic L",
+          "amount": 1650.0
+        },
+        {
+          "description": "UHU Madeira Express 75G",
+          "amount": 3100.0
+        },
+        {
+          "description": "Minas Rotring 0,50mm HB",
+          "amount": 1500.0
+        },
+        {
+          "description": "Cartolina CLA 50x65cm 250G Preta 11",
+          "amount": 500.0
+        },
+        {
+          "description": "Saco Pl\u00e1stico",
+          "amount": 100.0
+        }
+      ],
+      "flagged": false,
+      "references": []
+    }
+  }
+}

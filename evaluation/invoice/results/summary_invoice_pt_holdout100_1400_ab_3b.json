@@ -1,0 +1,90 @@
+{
+  "system": "TinyDoc PT reader A/B ab_3b",
+  "run_date": "2026-11-30",
+  "n_docs": 100,
+  "field_accuracy": 0.6786941580756014,
+  "field_correct": 395,
+  "field_scored": 582,
+  "fully_correct": 13,
+  "fully_correct_rate": 0.13,
+  "fully_correct_six": 8,
+  "six_scored": 84,
+  "fully_correct_six_rate": 0.09523809523809523,
+  "ci95_exact": {
+    "field_accuracy": [
+      0.6390604566400124,
+      0.7165023873125234
+    ],
+    "fully_correct_rate": [
+      0.07107304618542953,
+      0.21204067708744978
+    ],
+    "fully_correct_six_rate": [
+      0.04202042654282605,
+      0.1790596532827076
+    ],
+    "note": "Clopper-Pearson. The field interval treats fields as independent and is optimistic because fields cluster within documents; cite the document-level intervals for fully-correct rates."
+  },
+  "per_field": {
+    "currency": {
+      "correct": 100,
+      "scored": 100,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 93,
+      "scored": 98,
+      "accuracy": 0.9489795918367347
+    },
+    "invoice_number": {
+      "correct": 36,
+      "scored": 98,
+      "accuracy": 0.3673469387755102
+    },
+    "tax": {
+      "correct": 37,
+      "scored": 91,
+      "accuracy": 0.4065934065934066
+    },
+    "total": {
+      "correct": 84,
+      "scored": 100,
+      "accuracy": 0.84
+    },
+    "vendor_name": {
+      "correct": 45,
+      "scored": 95,
+      "accuracy": 0.47368421052631576
+    }
+  },
+  "per_category": {
+    "real_pt_company": {
+      "docs": 80,
+      "field_accuracy": 0.6724137931034483,
+      "field_correct": 312,
+      "field_scored": 464,
+      "fully_correct": 13,
+      "fully_correct_rate": 0.1625,
+      "fully_correct_six": 8,
+      "six_scored": 66,
+      "fully_correct_six_rate": 0.12121212121212122
+    },
+    "real_pt_personal": {
+      "docs": 20,
+      "field_accuracy": 0.7033898305084746,
+      "field_correct": 83,
+      "field_scored": 118,
+      "fully_correct": 0,
+      "fully_correct_rate": 0.0,
+      "fully_correct_six": 0,
+      "six_scored": 18,
+      "fully_correct_six_rate": 0.0
+    }
+  },
+  "latency_ms": {
+    "p50": 14577.179908752441,
+    "p90": 18249.468088150024,
+    "n": 100
+  },
+  "parse_errors": 0
+}

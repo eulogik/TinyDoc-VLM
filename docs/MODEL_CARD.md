@@ -23,8 +23,10 @@
 > leaderboard numbers. A **real Portuguese receipt/invoice** probe (five fields)
 > reaches 72.0% field accuracy and 22/100 fully correct on a held-out
 > 100-document set with the merge fix shipped in 0.3.1; the development set gets
-> 74.2% and 18/100. The 0.3.0 merge gets 64.8% and 3/100 on the development set
-> because it double-counts VAT on tax-inclusive receipts. 0.3.1 also ships an
+> 74.2% and 18/100. On the same frozen holdout, a paired reader A/B gives 2B
+> **72.0%** vs 3B **67.9%** (+4.1 points; document-level McNemar p=0.049), the
+> opposite ordering to SROIE clean-100. The 0.3.0 merge gets 64.8% and 3/100 on
+> the development set because it double-counts VAT on tax-inclusive receipts. 0.3.1 also ships an
 > opt-in targeted tax retry (fresh 100-document set: field 401/570 → 411/570,
 > tax 51/82 → 61/82, fully correct 19 → 21, no regression). 0.3.2 adds a
 > deterministic lone-tax total fallback for toll/parking receipts (seed-44
@@ -42,8 +44,8 @@ overlays, and the SDK/CLI.
 
 | Component | Choice | License |
 |---|---|---|
-| Quality reader | `qwen2.5vl:3b` (Qwen2.5-VL-3B) | Apache 2.0 |
-| Fast reader | `qwen3-vl:2b-instruct` (Qwen3-VL-2B-Instruct) | Apache 2.0 |
+| Reader (SROIE clean-100 best) | `qwen2.5vl:3b` (Qwen2.5-VL-3B) | Apache 2.0 |
+| Reader (fast; real-photo A/B best) | `qwen3-vl:2b-instruct` (Qwen3-VL-2B-Instruct) | Apache 2.0 |
 | OCR / evidence | RapidOCR (ONNX) | Apache 2.0 |
 | Runtime | Ollama (pilot), MLX planned | MIT / Apache 2.0 |
 | SDK | `tinydoc` 0.3.2 | Apache 2.0 |
@@ -237,9 +239,11 @@ pretraining. It measures reading, not field extraction.
 - **Limited real-document measurement.** Invoice evidence was synthetic until a
   Portuguese receipt/invoice probe (five fields) reached 72.0% field accuracy
   and 22/100 fully correct on a held-out 100-document set with the merge fix
-  shipped in 0.3.1 (development: 74.2% / 18; 0.3.0 merge: 64.8% / 3/100). The
-  probe has no line items, no due dates, and no B2B supplier invoices. Real
-  supplier invoices remain unmeasured.
+  shipped in 0.3.1 (development: 74.2% / 18; 0.3.0 merge: 64.8% / 3/100). On the
+  same frozen holdout, 2B scores 72.0% vs 3B 67.9% (+4.1 points, document
+  McNemar p=0.049), while SROIE clean-100 ranks 3B first; reader choice is
+  domain-dependent and there is no router. The probe has no line items, no due
+  dates, and no B2B supplier invoices. Real supplier invoices remain unmeasured.
 - **The total fallback is narrow.** It only reclassifies a lone `tax` amount as
   the total when there is no subtotal, no line items, and no total. Six observed
   triggers (three seed-44 toll receipts, three targeted toll/parking receipts)

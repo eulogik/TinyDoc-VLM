@@ -28,8 +28,11 @@ grounded extraction layer around it. The first-party 256M checkpoint is retired
 (OCRBench 0.0%) and the SmolVLM2-2.2B SFT track is closed (no gain over base).
 
 **Measured today:** **0.9475** field F1 on SROIE clean-100 with Qwen2.5-VL-3B and
-**0.9200** with Qwen3-VL-2B-Instruct at 2× the speed. On a synthetic 181-document
-invoice probe (one page each), **65.7%** (3B) and **71.8%** (2B) of documents are fully correct.
+**0.9200** with Qwen3-VL-2B-Instruct at 2× the speed. The ordering reverses on
+real phone photos: on the frozen Portuguese holdout the 2B scores **72.0%** vs
+**67.9%** for the 3B (**+4.1 points**, document-level McNemar p=0.049). On a
+synthetic 181-document invoice probe (one page each), **65.7%** (3B) and
+**71.8%** (2B) of documents are fully correct.
 A separate **real Portuguese receipt/invoice** probe (five fields) reaches
 **72.0%** field accuracy and **22/100** fully correct on a held-out 100-document
 set after a merge fix shipped in 0.3.1 (development set: 74.2% / 18). It is not a
@@ -42,15 +45,15 @@ in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 |---|---|
 | **Install** | `pip install tinydoc` (0.3.2) · `pip install 'tinydoc[pdf,ui]'` for multipage + local UI |
 | **Runtime** | Local Ollama; Python 3.9+; no API key |
-| **Readers** | `qwen2.5vl:3b` (quality) · `qwen3-vl:2b-instruct` (fast) |
+| **Readers** | `qwen2.5vl:3b` (SROIE quality) · `qwen3-vl:2b-instruct` (fast; real-photo A/B winner) |
 | **Output** | Schema-valid JSON + per-field quote/bbox + confidence + optional overlay PNG |
-| **Receipts** | 0.9475 / 0.9200 field F1 on SROIE clean-100 (not external) |
+| **Receipts (SROIE clean-100, scans)** | 0.9475 / 0.9200 field F1 (not external) |
 | **Invoices** | 91.9% / 65.7% (3B) · 93.5% / 71.8% (2B) key-header / fully correct, synthetic page 1 |
 | **Multipage (all pages)** | 4/10 fully correct vs 0/10 page-1 · 46 pages · 2B · n=10, descriptive |
 | **Multipage (page-wise + OCR totals)** | **10/10 fully correct** · 100% key-header (90/90) · 0.848 line F1 · 2B · n=10 · **not a pure VLM score** |
 | **Multipage (VLM only, page-wise)** | 6/10 fully correct · 93.3% key-header · 0.848 line F1 · 2B · n=10 |
 | **Multipage (degraded, page-wise + OCR)** | 7/8 fully correct · 98.6% key-header · 2/10 documents failed · 2B · n=10 |
-| **Real Portuguese probe (5 fields)** | **72.0%** field · **22/100** fully correct on the held-out 100; development 74.2% / 18; 0.3.0 merge 64.8% / 3/100 · shipped in 0.3.1 · 0.3.2 total fallback 404/570, fully 22 |
+| **Real Portuguese probe (5 fields)** | **72.0%** field · **22/100** fully correct on the held-out 100 (2B); paired A/B vs 3B: **72.0% vs 67.9%**, document p=0.049; development 74.2% / 18; 0.3.0 merge 64.8% / 3/100 · shipped in 0.3.1 · 0.3.2 total fallback 404/570, fully 22 |
 | **DocVQA (reading)** | 0.829 ANLS / 0.765 exact · 200 public images · single-reference |
 | **Not yet measured** | Real B2B supplier invoices, harsher/adversarial scans, real-document line items |
 | **License** | Apache 2.0 (SDK); Qwen base models are Apache 2.0 |
@@ -188,11 +191,15 @@ temperature 0:
 
 | System | Field F1 | Address | Schema | Median latency | Errors |
 |---|---:|---:|---:|---:|---:|
-| **Qwen2.5-VL-3B** — quality tier | **0.9475** | 0.86 | 1.00 | 14.1 s | 0 |
-| **Qwen3-VL-2B-Instruct** — fast tier | **0.9200** | 0.84 | 1.00 | **7.0 s** | 0 |
-| Hybrid v2 — first-party, shipped | 0.603 | 0.37 | 0.93 | ~8 s | — |
+| **Qwen2.5-VL-3B** — SROIE clean-100 winner | **0.9475** | 0.86 | 1.00 | 14.1 s | 0 |
+| **Qwen3-VL-2B-Instruct** — fast; real-photo winner | **0.9200** | 0.84 | 1.00 | **7.0 s** | 0 |
+| Hybrid v2 — first-party, opt-in (historical) | 0.603 | 0.37 | 0.93 | ~8 s | — |
 | PP-OCR + heuristics | 0.376 | 0.03 | — | — | — |
 | Tesseract + regex | 0.227 | — | — | — | — |
+
+On the real Portuguese phone-photo holdout the receipt ordering reverses: 2B
+**72.0%** vs 3B **67.9%** (+4.1 points, document-level McNemar p=0.049). The two
+probes disagree, so there is no universal reader tier.
 
 **Invoices** — public synthetic benchmark, page 1 only, 181 documents:
 
@@ -203,8 +210,9 @@ temperature 0:
 
 The 2B is at least as good on this invoice probe and 40% faster; the paired
 difference is not significant (p=0.092), so this is *no evidence the 3B is
-better on invoices*, not proof that 2B is. It does not transfer to receipts,
-where the 3B still leads.
+better on invoices*, not proof that 2B is. It also does not transfer to SROIE
+receipts, where the 3B leads; on the real Portuguese photo holdout the 2B leads.
+Reader choice is domain-dependent.
 
 **Multipage** — 10 synthetic invoices, 46 pages, 2B. The honest ladder:
 
@@ -347,9 +355,11 @@ If you deploy it:
 
 - **Route by field.** Send low-confidence fields to a human. Field scores are for
   routing; document scores are not calibrated.
-- **Choose the reader per vertical.** 3B for receipts (0.9475 vs 0.9200 field F1); 2B
-  for invoice throughput (93.5% vs 91.9% key-header, 16.1 s vs 26.5 s). The
-  invoice tier gap is not statistically significant.
+- **Choose the reader per document type.** 3B wins SROIE clean-100 (0.9475 vs
+  0.9200 field F1), but 2B wins the real Portuguese phone-photo holdout (72.0%
+  vs 67.9%, +4.1 points, document p=0.049). 2B is also faster on invoice
+  throughput (93.5% vs 91.9% key-header; not significant). There is no automatic
+  router; `auto` uses the 3B plus an OCR floor.
 - **Do not trust flags.** Inconsistent and multi-invoice files were flagged 0/7
   times. Run your own arithmetic and duplicate checks.
 - **Render every page, and prefer page-wise for long files.** Sending every page
@@ -441,9 +451,9 @@ for their terms.
 
 | Engine id | What it does |
 |---|---|
-| `ollama` / `ollama:qwen2.5vl:3b` | Quality tier; free, local |
-| `ollama:qwen3-vl:2b-instruct` | Fast tier; use the `-instruct` tag, not the thinking tag |
-| `auto` | Ollama if reachable; OCR floor if the schema would fail |
+| `ollama` / `ollama:qwen2.5vl:3b` | SROIE clean-100 winner; free, local |
+| `ollama:qwen3-vl:2b-instruct` | Fast reader; real-photo A/B winner; use the `-instruct` tag, not the thinking tag |
+| `auto` | Ollama 3B if reachable; OCR floor if the schema would fail; no domain router |
 | `ocr_regex` | Offline floor (Tesseract + rules) |
 | `mlx_2p2b` | Legacy v2 edge engine (MLX SmolVLM2-2.2B 4-bit) |
 | `hybrid_2p2b` | Legacy v2 product path: MLX fields + frozen F3 OCR address |

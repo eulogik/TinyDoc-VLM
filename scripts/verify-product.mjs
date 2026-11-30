@@ -78,6 +78,24 @@ function gateClaims() {
     if (!j.measured.some((row) => Math.abs(Number(row.score) - 0.92) < 1e-9)) {
       bad.push("benchmark_results.json missing 2B 0.9200");
     }
+    if (!j.measured.some((row) => Math.abs(Number(row.score) - 0.6787) < 1e-9)) {
+      bad.push("benchmark_results.json missing the 3B Portuguese A/B row (0.6787)");
+    }
+    const ab = j.reader_ab;
+    if (!ab) {
+      bad.push("benchmark_results.json missing the reader_ab block");
+    } else {
+      const near = (value, expected) => Math.abs(Number(value) - expected) < 1e-9;
+      if (!near(ab.delta_field_accuracy, 0.04123711340206182)) {
+        bad.push("reader_ab delta does not match +4.12 points");
+      }
+      if (!near(ab.paired_documents?.p_exact_mcnemar, 0.049041748046875)) {
+        bad.push("reader_ab document McNemar p is wrong");
+      }
+      if (!ab.artifact || !existsSync(path.join(ROOT, ab.artifact))) {
+        bad.push("reader_ab artifact is missing");
+      }
+    }
     if (measuredText.includes("31/8/61")) {
       bad.push("benchmark_results.json publishes the forbidden 31/8/61 harness number");
     }
@@ -86,7 +104,7 @@ function gateClaims() {
         bad.push(`benchmark_results.json measured block cites withdrawn number ${fabricated}`);
       }
     }
-    if (j.metadata?.updated !== "2026-11-27") {
+    if (j.metadata?.updated !== "2026-11-30") {
       bad.push("benchmark_results.json metadata.updated is stale");
     }
   }
